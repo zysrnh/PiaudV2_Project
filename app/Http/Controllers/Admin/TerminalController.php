@@ -135,27 +135,52 @@ TXT;
                         $base = '"' . str_replace(['"', '\\'], ['', '/'], base_path()) . '"';
                         $cdPrefix = (strtoupper(substr(PHP_OS, 0, 3)) === 'WIN') ? "cd /d {$base}" : "cd {$base}";
 
-                        // Jika .git belum ada, auto-inisialisasi
-                        if (!is_dir($gitDir)) {
-                            $this->runShellCommand("{$cdPrefix} && git init && git remote add origin {$repoUrl} && git branch -M main && git fetch origin main && git reset --hard origin/main");
-                        } else {
-                            $this->runShellCommand("{$cdPrefix} && git pull origin main 2>&1");
-                        }
+                        $isPullCommand = in_array(strtolower($command), ['git pull', 'git pull origin main', 'git:connect', 'git:init', 'update'], true);
+                        $gitOutput = '';
+                        $gitSuccess = true;
 
-                        // Jalankan sync build
-                        try {
-                            Artisan::call('sync:build');
-                        } catch (Throwable $e) {}
+                        if ($isPullCommand) {
+                            // Jika .git belum ada, auto-inisialisasi
+                            if (!is_dir($gitDir)) {
+                                $gitOutput = $this->runShellCommand("{$cdPrefix} && git init && git remote add origin {$repoUrl} && git branch -M main && git fetch origin main 2>&1 && git reset --hard origin/main 2>&1");
+                            } else {
+                                $gitOutput = $this->runShellCommand("{$cdPrefix} && git fetch origin main 2>&1 && git reset --hard origin/main 2>&1");
+                            }
+
+                            $hasGitError = empty(trim($gitOutput))
+                                || str_contains($gitOutput, 'fatal:')
+                                || str_contains($gitOutput, 'error:')
+                                || str_contains($gitOutput, '❌ Error:');
+
+                            // Fallback ke Pure PHP GitHub ZIP jika shell git gagal
+                            if ($hasGitError) {
+                                $zipOutput = $this->pullFromGitHubZip();
+                                $gitOutput = "⚠️ Git CLI gagal ({$gitOutput}), beralih ke Pure PHP GitHub Sync...\n\n" . $zipOutput;
+                                $gitSuccess = !str_contains($zipOutput, '❌ Gagal');
+                            }
+
+                            try {
+                                Artisan::call('sync:build');
+                                $gitOutput .= "\n\n" . trim(Artisan::output());
+                            } catch (Throwable $e) {}
+
+                            try {
+                                Artisan::call('optimize:clear');
+                                $gitOutput .= "\n\n" . trim(Artisan::output());
+                            } catch (Throwable $e) {}
+                        } else {
+                            // Jalankan perintah git lain (git status, git log, dll) dan tampilkan output aslinya
+                            $gitOutput = $this->runShellCommand("{$cdPrefix} && {$rawCommand} 2>&1");
+                            $gitSuccess = !str_contains($gitOutput, 'fatal:') && !str_contains($gitOutput, '❌ Error:');
+                        }
 
                         $elapsed = number_format(microtime(true) - $startTime, 2) . 's';
                         return response()->json([
-                            'success' => true,
+                            'success' => $gitSuccess,
                             'command' => $rawCommand,
-                            'output' => "✅ Git pull via Shell CLI berhasil dieksekusi!\n" .
-                                        "Seluruh file terbaru dari GitHub telah diperbarui ke server.\n\n" .
-                                        Artisan::output(),
+                            'output' => $gitOutput,
                             'execution_time' => $elapsed,
-                            'exit_code' => 0,
+                            'exit_code' => $gitSuccess ? 0 : 1,
                         ]);
                     }
                 }
