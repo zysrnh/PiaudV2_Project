@@ -5,9 +5,9 @@ namespace App\Http\Controllers\Admin;
 use App\Http\Controllers\Controller;
 use App\Models\Article;
 use App\Models\Category;
+use App\Support\MediaStorage;
 use Illuminate\Http\Request;
 use Illuminate\Support\Str;
-use Illuminate\Support\Facades\Storage;
 
 class ArticleController extends Controller
 {
@@ -43,9 +43,9 @@ class ArticleController extends Controller
         $validated['published_at'] = now();
 
         if ($request->hasFile('photo')) {
-            $path = $request->file('photo')->store('articles', 'public');
-            $validated['photo_url'] = '/storage/' . $path;
+            $validated['photo_url'] = MediaStorage::store($request->file('photo'), 'articles');
         }
+        unset($validated['photo']);
 
         Article::create($validated);
 
@@ -73,12 +73,10 @@ class ArticleController extends Controller
         $validated['is_featured'] = $request->has('is_featured');
 
         if ($request->hasFile('photo')) {
-            if ($article->photo_url && str_starts_with($article->photo_url, '/storage/')) {
-                Storage::disk('public')->delete(str_replace('/storage/', '', $article->photo_url));
-            }
-            $path = $request->file('photo')->store('articles', 'public');
-            $validated['photo_url'] = '/storage/' . $path;
+            MediaStorage::delete($article->photo_url);
+            $validated['photo_url'] = MediaStorage::store($request->file('photo'), 'articles');
         }
+        unset($validated['photo']);
 
         $article->update($validated);
 
@@ -87,9 +85,7 @@ class ArticleController extends Controller
 
     public function destroy(Article $article)
     {
-        if ($article->photo_url && str_starts_with($article->photo_url, '/storage/')) {
-            Storage::disk('public')->delete(str_replace('/storage/', '', $article->photo_url));
-        }
+        MediaStorage::delete($article->photo_url);
         $article->delete();
 
         return redirect()->route('admin.articles.index')->with('success', 'Artikel berhasil dihapus.');

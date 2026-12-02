@@ -277,10 +277,10 @@ TXT;
                     }
 
                     if (!file_exists($link)) {
-                        if (@symlink($target, $link)) {
+                        if (function_exists('symlink') && @symlink($target, $link)) {
                             $log[] = "✅ Native PHP symlink berhasil dibuat: public/storage -> storage/app/public";
                         } else {
-                            $log[] = "❌ Gagal membuat symlink. Hosting mungkin mematikan fungsi symlink().";
+                            $log[] = "ℹ️ Fungsi symlink() dinonaktifkan oleh hosting. Tidak masalah: seluruh media upload sekarang otomatis disimpan di folder /media/ tanpa butuh symlink.";
                         }
                     }
                 }

@@ -3,6 +3,7 @@
 namespace App\Console\Commands;
 
 use Illuminate\Console\Command;
+use Illuminate\Support\Facades\DB;
 use Illuminate\Support\Facades\File;
 
 class SyncBuildCommand extends Command
@@ -136,6 +137,57 @@ class SyncBuildCommand extends Command
                     $this->error("❌ Gagal menyalin favicon ke: {$favDest} ({$e->getMessage()})");
                 }
             }
+        }
+
+        // 6. Migrasi media lama dari storage/app/public ke /media/ agar bebas symlink di cPanel
+        $storagePublic = storage_path('app' . DIRECTORY_SEPARATOR . 'public');
+        if (File::isDirectory($storagePublic)) {
+            $mediaDestinations = [
+                public_path('media'),
+                base_path('media'),
+            ];
+            if (File::isDirectory(base_path('Uploads'))) {
+                $mediaDestinations[] = base_path('Uploads' . DIRECTORY_SEPARATOR . 'media');
+            }
+
+            foreach ($mediaDestinations as $mediaDest) {
+                if (realpath($mediaDest) === realpath($storagePublic)) {
+                    continue;
+                }
+                try {
+                    if (!File::exists($mediaDest)) {
+                        File::makeDirectory($mediaDest, 0755, true, true);
+                    }
+                    File::copyDirectory($storagePublic, $mediaDest);
+                } catch (\Throwable $e) {
+                    $this->error("❌ Gagal menyalin media ke: {$mediaDest} ({$e->getMessage()})");
+                }
+            }
+
+            // Ubah path /storage/... di database menjadi /media/...
+            $migratedRows = 0;
+            foreach (['lecturers', 'articles', 'galleries', 'banners'] as $table) {
+                try {
+                    $rows = DB::table($table)->where('photo_url', 'like', '/storage/%')->get(['id', 'photo_url']);
+                    foreach ($rows as $row) {
+                        DB::table($table)->where('id', $row->id)->update([
+                            'photo_url' => '/media/' . substr($row->photo_url, strlen('/storage/')),
+                        ]);
+                        $migratedRows++;
+                    }
+                } catch (\Throwable $e) {}
+            }
+            try {
+                $rows = DB::table('quick_links')->where('logo_url', 'like', '/storage/%')->get(['id', 'logo_url']);
+                foreach ($rows as $row) {
+                    DB::table('quick_links')->where('id', $row->id)->update([
+                        'logo_url' => '/media/' . substr($row->logo_url, strlen('/storage/')),
+                    ]);
+                    $migratedRows++;
+                }
+            } catch (\Throwable $e) {}
+
+            $this->info("🗂️ Media upload disinkronkan ke /media/ (DB path dimigrasi: {$migratedRows} baris)");
         }
 
         $this->line("-------------------------------------------------");

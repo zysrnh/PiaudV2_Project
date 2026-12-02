@@ -6,8 +6,8 @@ use App\Http\Controllers\Controller;
 use App\Models\Banner;
 use App\Models\Gallery;
 use App\Models\GalleryCategory;
+use App\Support\MediaStorage;
 use Illuminate\Http\Request;
-use Illuminate\Support\Facades\Storage;
 
 class GalleryController extends Controller
 {
@@ -32,8 +32,7 @@ class GalleryController extends Controller
         ]);
 
         if ($request->hasFile('photo')) {
-            $path = $request->file('photo')->store('galleries', 'public');
-            $validated['photo_url'] = '/storage/' . $path;
+            $validated['photo_url'] = MediaStorage::store($request->file('photo'), 'galleries');
         }
 
         $validated['order'] = $validated['order'] ?? 0;
@@ -46,9 +45,7 @@ class GalleryController extends Controller
 
     public function destroyGallery(Gallery $gallery)
     {
-        if ($gallery->photo_url && str_starts_with($gallery->photo_url, '/storage/')) {
-            Storage::disk('public')->delete(str_replace('/storage/', '', $gallery->photo_url));
-        }
+        MediaStorage::delete($gallery->photo_url);
 
         $gallery->delete();
 
@@ -68,8 +65,7 @@ class GalleryController extends Controller
         ]);
 
         if ($request->hasFile('photo')) {
-            $path = $request->file('photo')->store('banners', 'public');
-            $validated['photo_url'] = '/storage/' . $path;
+            $validated['photo_url'] = MediaStorage::store($request->file('photo'), 'banners');
         }
 
         $validated['is_active'] = $request->has('is_active');
@@ -83,9 +79,7 @@ class GalleryController extends Controller
 
     public function destroyBanner(Banner $banner)
     {
-        if ($banner->photo_url && str_starts_with($banner->photo_url, '/storage/')) {
-            Storage::disk('public')->delete(str_replace('/storage/', '', $banner->photo_url));
-        }
+        MediaStorage::delete($banner->photo_url);
 
         $banner->delete();
 

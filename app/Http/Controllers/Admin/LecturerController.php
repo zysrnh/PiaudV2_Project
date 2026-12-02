@@ -4,8 +4,8 @@ namespace App\Http\Controllers\Admin;
 
 use App\Http\Controllers\Controller;
 use App\Models\Lecturer;
+use App\Support\MediaStorage;
 use Illuminate\Http\Request;
-use Illuminate\Support\Facades\Storage;
 
 class LecturerController extends Controller
 {
@@ -34,8 +34,7 @@ class LecturerController extends Controller
         ]);
 
         if ($request->hasFile('photo')) {
-            $path = $request->file('photo')->store('lecturers', 'public');
-            $validated['photo_url'] = '/storage/' . $path;
+            $validated['photo_url'] = MediaStorage::store($request->file('photo'), 'lecturers');
         }
         unset($validated['photo']);
 
@@ -66,11 +65,8 @@ class LecturerController extends Controller
         ]);
 
         if ($request->hasFile('photo')) {
-            if ($lecturer->photo_url && str_starts_with($lecturer->photo_url, '/storage/')) {
-                Storage::disk('public')->delete(str_replace('/storage/', '', $lecturer->photo_url));
-            }
-            $path = $request->file('photo')->store('lecturers', 'public');
-            $validated['photo_url'] = '/storage/' . $path;
+            MediaStorage::delete($lecturer->photo_url);
+            $validated['photo_url'] = MediaStorage::store($request->file('photo'), 'lecturers');
         }
         unset($validated['photo']);
 
@@ -84,9 +80,7 @@ class LecturerController extends Controller
 
     public function destroy(Lecturer $lecturer)
     {
-        if ($lecturer->photo_url && str_starts_with($lecturer->photo_url, '/storage/')) {
-            Storage::disk('public')->delete(str_replace('/storage/', '', $lecturer->photo_url));
-        }
+        MediaStorage::delete($lecturer->photo_url);
         $lecturer->delete();
 
         return redirect()->route('admin.lecturers.index')->with('success', 'Data dosen berhasil dihapus.');

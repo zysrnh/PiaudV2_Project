@@ -4,8 +4,8 @@ namespace App\Http\Controllers\Admin;
 
 use App\Http\Controllers\Controller;
 use App\Models\QuickLink;
+use App\Support\MediaStorage;
 use Illuminate\Http\Request;
-use Illuminate\Support\Facades\Storage;
 
 class QuickLinkController extends Controller
 {
@@ -37,8 +37,7 @@ class QuickLinkController extends Controller
         ]);
 
         if ($request->hasFile('logo')) {
-            $path = $request->file('logo')->store('quick_links', 'public');
-            $validated['logo_url'] = '/storage/' . $path;
+            $validated['logo_url'] = MediaStorage::store($request->file('logo'), 'quick_links');
         }
 
         $validated['show_title'] = $request->boolean('show_title');
@@ -70,11 +69,8 @@ class QuickLinkController extends Controller
         ]);
 
         if ($request->hasFile('logo')) {
-            if ($quickLink->logo_url && str_starts_with($quickLink->logo_url, '/storage/')) {
-                Storage::disk('public')->delete(str_replace('/storage/', '', $quickLink->logo_url));
-            }
-            $path = $request->file('logo')->store('quick_links', 'public');
-            $validated['logo_url'] = '/storage/' . $path;
+            MediaStorage::delete($quickLink->logo_url);
+            $validated['logo_url'] = MediaStorage::store($request->file('logo'), 'quick_links');
         }
 
         $validated['show_title'] = $request->boolean('show_title');
@@ -89,9 +85,7 @@ class QuickLinkController extends Controller
 
     public function destroy(QuickLink $quickLink)
     {
-        if ($quickLink->logo_url && str_starts_with($quickLink->logo_url, '/storage/')) {
-            Storage::disk('public')->delete(str_replace('/storage/', '', $quickLink->logo_url));
-        }
+        MediaStorage::delete($quickLink->logo_url);
 
         $title = $quickLink->title;
         $quickLink->delete();
