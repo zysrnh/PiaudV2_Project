@@ -199,6 +199,10 @@ Route::prefix('admin')->middleware(['auth'])->name('admin.')->group(function () 
     // Quick Links / Tautan Cepat
     Route::resource('quick-links', \App\Http\Controllers\Admin\QuickLinkController::class)->except(['show', 'create', 'edit']);
 
+    // Ganti Password Akun (Semua Admin & Dev)
+    Route::get('ganti-password', [\App\Http\Controllers\Admin\AccountController::class, 'edit'])->name('account.password');
+    Route::put('ganti-password', [\App\Http\Controllers\Admin\AccountController::class, 'updatePassword'])->name('account.password.update');
+
     // User / Admin Management (Khusus Superadmin Dev)
     Route::resource('users', \App\Http\Controllers\Admin\UserController::class)->except(['show', 'create', 'edit']);
 
