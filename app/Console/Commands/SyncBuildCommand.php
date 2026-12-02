@@ -113,6 +113,31 @@ class SyncBuildCommand extends Command
             }
         }
 
+        // 5. Salin favicon.ico kampus tepat di samping index.php
+        $sourceFavicon = base_path('public' . DIRECTORY_SEPARATOR . 'favicon.ico');
+        if (File::exists($sourceFavicon)) {
+            $faviconDestinations = [
+                base_path('favicon.ico'),
+            ];
+
+            if (File::isDirectory(base_path('Uploads'))) {
+                $faviconDestinations[] = base_path('Uploads' . DIRECTORY_SEPARATOR . 'favicon.ico');
+            }
+
+            foreach ($faviconDestinations as $favDest) {
+                if (realpath($favDest) === realpath($sourceFavicon)) {
+                    continue;
+                }
+
+                try {
+                    File::copy($sourceFavicon, $favDest);
+                    $this->info("🔖 Favicon disalin ke: <fg=green>{$favDest}</>");
+                } catch (\Throwable $e) {
+                    $this->error("❌ Gagal menyalin favicon ke: {$favDest} ({$e->getMessage()})");
+                }
+            }
+        }
+
         $this->line("-------------------------------------------------");
         $this->info("🎉 Selesai! Aset Build (33 file) dan seluruh Gambar kampus telah disinkronkan tepat di root web.");
         return Command::SUCCESS;

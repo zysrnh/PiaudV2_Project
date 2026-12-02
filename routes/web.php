@@ -487,6 +487,19 @@ Route::get('/deploy-helper/{secret}', function ($secret) {
 
 require __DIR__.'/auth.php';
 
+// Fallback penyajian favicon kampus
+Route::get('/favicon.ico', function () {
+    $path = public_path('favicon.ico');
+    if (!is_file($path)) {
+        abort(404);
+    }
+
+    return response()->file($path, [
+        'Content-Type' => 'image/x-icon',
+        'Cache-Control' => 'public, max-age=604800',
+    ]);
+});
+
 // Fallback penyajian file public storage (mengatasi symlink public/storage yang tidak aktif di cPanel)
 Route::get('/storage/{path}', function (string $path) {
     $cleanPath = ltrim(str_replace(['..', '\\'], ['', '/'], $path), '/');
