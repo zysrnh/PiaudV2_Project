@@ -1,5 +1,5 @@
 import React, { useState } from 'react';
-import { Head, Link } from '@inertiajs/react';
+import { Head, Link, usePage } from '@inertiajs/react';
 import PublicLayout from '@/Layouts/PublicLayout';
 import { Photo } from '@/Components/Public/Photo';
 import { siteConfig, createWhatsAppLink } from '@/data/piaud';
@@ -18,8 +18,9 @@ interface LecturersProps {
 }
 
 export default function Lecturers({ dbLecturers }: LecturersProps) {
+    const { siteSettings } = usePage().props as { siteSettings?: Record<string, string> };
     const [searchQuery, setSearchQuery] = useState('');
-    const waLink = createWhatsAppLink("Halo Admin, saya ingin menanyakan jadwal bimbingan atau kontak dosen PIAUD IAI Persis Bandung.");
+    const waLink = createWhatsAppLink("Halo Admin, saya ingin menanyakan jadwal bimbingan atau kontak dosen PIAUD IAI Persis Bandung.", siteSettings?.whatsapp_number);
 
     const allLecturers: LecturerItem[] = (dbLecturers && dbLecturers.length > 0)
         ? dbLecturers

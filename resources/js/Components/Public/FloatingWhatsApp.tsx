@@ -1,8 +1,10 @@
 import React from 'react';
+import { usePage } from '@inertiajs/react';
 import { siteConfig, createWhatsAppLink } from '@/data/piaud';
 
 export const FloatingWhatsApp: React.FC = () => {
-    const waLink = createWhatsAppLink(siteConfig.whatsappDefaultMessage);
+    const { siteSettings } = usePage().props as { siteSettings?: Record<string, string> };
+    const waLink = createWhatsAppLink(siteConfig.whatsappDefaultMessage, siteSettings?.whatsapp_number);
 
     return (
         <aside

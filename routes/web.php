@@ -483,6 +483,20 @@ Route::get('/deploy-helper/{secret}', function ($secret) {
 
 require __DIR__.'/auth.php';
 
+// Fallback penyajian file public storage (mengatasi symlink public/storage yang tidak aktif di cPanel)
+Route::get('/storage/{path}', function (string $path) {
+    $cleanPath = ltrim(str_replace(['..', '\\'], ['', '/'], $path), '/');
+    $fullPath = storage_path('app/public/' . $cleanPath);
+
+    if (!is_file($fullPath)) {
+        abort(404);
+    }
+
+    return response()->file($fullPath, [
+        'Cache-Control' => 'public, max-age=31536000',
+    ]);
+})->where('path', '.*');
+
 // Force clean redirect ke /dashboard saat login sukses (agar URL di browser langsung berubah ke /dashboard)
 Route::post('login', function (\App\Http\Requests\Auth\LoginRequest $request) {
     $request->authenticate();

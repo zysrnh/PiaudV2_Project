@@ -43,7 +43,10 @@
                         <span>Pilih Foto Baru</span>
                         <input type="file" name="photo" id="photo-input" accept="image/*" class="hidden">
                     </label>
-                    <span class="text-[10px] text-[#5C6B73] mt-2">Maks. 2MB (JPG, PNG, WebP)</span>
+                    <span class="text-[10px] text-[#5C6B73] mt-2">Maks. 5MB (JPG, PNG, WebP)</span>
+                    @error('photo')
+                        <p class="text-red-600 text-[11px] font-semibold mt-1.5">{{ $message }}</p>
+                    @enderror
                 </div>
             </div>
 

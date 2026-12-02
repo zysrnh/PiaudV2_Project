@@ -6,9 +6,10 @@ export const Navbar: React.FC = () => {
     const [isMobileOpen, setIsMobileOpen] = useState(false);
     const [openSubmenu, setOpenSubmenu] = useState<string | null>(null);
     const [isScrolled, setIsScrolled] = useState(false);
-    const { url } = usePage();
+    const { url, props } = usePage();
+    const siteSettings = (props as { siteSettings?: Record<string, string> }).siteSettings;
 
-    const waLink = createWhatsAppLink(siteConfig.whatsappDefaultMessage);
+    const waLink = createWhatsAppLink(siteConfig.whatsappDefaultMessage, siteSettings?.whatsapp_number);
 
     useEffect(() => {
         const handleScroll = () => {

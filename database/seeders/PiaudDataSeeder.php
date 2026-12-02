@@ -58,7 +58,7 @@ class PiaudDataSeeder extends Seeder
             'program_name' => 'Pendidikan Islam Anak Usia Dini (PIAUD)',
             'program_degree' => 'Jenjang Sarjana (S1)',
             'phone' => '(022) 8752-1234',
-            'whatsapp_number' => '6281220005678',
+            'whatsapp_number' => '628119081122',
             'email' => 'piaud@iaipibandung.ac.id',
             'campus_address' => 'Jl. Ciganitri No. 2, Cipagalo, Kec. Bojongsoang, Kabupaten Bandung, Jawa Barat 40287',
             'office_hours' => 'Senin – Jumat, 08.00 – 16.00 WIB',

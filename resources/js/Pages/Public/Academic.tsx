@@ -1,11 +1,12 @@
 import React, { useState, useEffect } from 'react';
-import { Head, Link } from '@inertiajs/react';
+import { Head, Link, usePage } from '@inertiajs/react';
 import PublicLayout from '@/Layouts/PublicLayout';
 import { siteConfig, createWhatsAppLink } from '@/data/piaud';
 
 export default function Academic() {
+    const { siteSettings } = usePage().props as { siteSettings?: Record<string, string> };
     const [activeTab, setActiveTab] = useState<'sem1_2' | 'sem3_4' | 'sem5_6' | 'sem7_8'>('sem1_2');
-    const waLink = createWhatsAppLink("Halo Admin, saya ingin konsultasi mengenai Kurikulum & Silabus S1 PIAUD IAI Persis Bandung.");
+    const waLink = createWhatsAppLink("Halo Admin, saya ingin konsultasi mengenai Kurikulum & Silabus S1 PIAUD IAI Persis Bandung.", siteSettings?.whatsapp_number);
 
     const [inView, setInView] = useState<Record<string, boolean>>({
         header: true,

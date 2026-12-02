@@ -30,13 +30,14 @@ class LecturerController extends Controller
             'expertise' => 'nullable|string|max:255',
             'order' => 'nullable|integer',
             'is_active' => 'nullable|boolean',
-            'photo' => 'nullable|image|max:2048',
+            'photo' => 'nullable|image|max:5120',
         ]);
 
         if ($request->hasFile('photo')) {
             $path = $request->file('photo')->store('lecturers', 'public');
             $validated['photo_url'] = '/storage/' . $path;
         }
+        unset($validated['photo']);
 
         $validated['is_active'] = $request->has('is_active');
         $validated['order'] = $validated['order'] ?? 0;
@@ -61,7 +62,7 @@ class LecturerController extends Controller
             'expertise' => 'nullable|string|max:255',
             'order' => 'nullable|integer',
             'is_active' => 'nullable|boolean',
-            'photo' => 'nullable|image|max:2048',
+            'photo' => 'nullable|image|max:5120',
         ]);
 
         if ($request->hasFile('photo')) {
@@ -71,6 +72,7 @@ class LecturerController extends Controller
             $path = $request->file('photo')->store('lecturers', 'public');
             $validated['photo_url'] = '/storage/' . $path;
         }
+        unset($validated['photo']);
 
         $validated['is_active'] = $request->has('is_active');
         $validated['order'] = $validated['order'] ?? 0;

@@ -1,5 +1,5 @@
 import React, { useState } from 'react';
-import { Head, Link } from '@inertiajs/react';
+import { Head, Link, usePage } from '@inertiajs/react';
 import PublicLayout from '@/Layouts/PublicLayout';
 import { Photo } from '@/Components/Public/Photo';
 import { siteConfig, createWhatsAppLink } from '@/data/piaud';
@@ -22,9 +22,10 @@ interface ArticlesProps {
 }
 
 export default function Articles({ dbArticles }: ArticlesProps) {
+    const { siteSettings } = usePage().props as { siteSettings?: Record<string, string> };
     const [selectedCategory, setSelectedCategory] = useState('Semua');
     const [searchQuery, setSearchQuery] = useState('');
-    const waLink = createWhatsAppLink("Halo Admin, saya ingin berlangganan buletin artikel parenting PIAUD IAI Persis Bandung.");
+    const waLink = createWhatsAppLink("Halo Admin, saya ingin berlangganan buletin artikel parenting PIAUD IAI Persis Bandung.", siteSettings?.whatsapp_number);
 
     const allArticles: ArticleItem[] = (dbArticles && dbArticles.length > 0)
         ? dbArticles

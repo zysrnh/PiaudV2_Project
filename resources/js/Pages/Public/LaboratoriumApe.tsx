@@ -1,10 +1,11 @@
 import React, { useEffect, useState } from 'react';
-import { Head, Link } from '@inertiajs/react';
+import { Head, Link, usePage } from '@inertiajs/react';
 import PublicLayout from '@/Layouts/PublicLayout';
 import { siteConfig, createWhatsAppLink } from '@/data/piaud';
 
 export default function LaboratoriumApe() {
-    const waLink = createWhatsAppLink("Halo Admin, saya ingin menanyakan informasi fasilitas laboratorium APE dan microteaching S1 PIAUD IAI Persis Bandung.");
+    const { siteSettings } = usePage().props as { siteSettings?: Record<string, string> };
+    const waLink = createWhatsAppLink("Halo Admin, saya ingin menanyakan informasi fasilitas laboratorium APE dan microteaching S1 PIAUD IAI Persis Bandung.", siteSettings?.whatsapp_number);
 
     const [inView, setInView] = useState<Record<string, boolean>>({
         header: true,

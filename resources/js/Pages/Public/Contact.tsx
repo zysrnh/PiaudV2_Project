@@ -1,9 +1,15 @@
 import React, { useState } from 'react';
-import { Head, Link, router } from '@inertiajs/react';
+import { Head, Link, router, usePage } from '@inertiajs/react';
 import PublicLayout from '@/Layouts/PublicLayout';
-import { siteConfig, createWhatsAppLink } from '@/data/piaud';
+import { siteConfig, createWhatsAppLink, normalizeWhatsAppNumber } from '@/data/piaud';
 
 export default function Contact() {
+    const { siteSettings } = usePage().props as { siteSettings?: Record<string, string> };
+    const whatsappNumber = normalizeWhatsAppNumber(siteSettings?.whatsapp_number);
+    const campusAddress = siteSettings?.campus_address || siteConfig.campusAddress;
+    const officePhone = siteSettings?.phone || siteConfig.phone;
+    const officeHours = siteSettings?.office_hours || siteConfig.officeHours;
+
     const [name, setName] = useState('');
     const [phone, setPhone] = useState('');
     const [interest, setInterest] = useState('Pendaftaran Mahasiswa Baru (PMB)');
@@ -34,7 +40,7 @@ export default function Contact() {
 
         // 2. Buka WhatsApp chat ke Admin PMB
         const formattedMsg = `Halo Admin PMB PIAUD IAI Persis Bandung,%0A%0ASaya ingin berkonsultasi:%0A- Nama: ${encodeURIComponent(name)}%0A- Kontak: ${encodeURIComponent(phone)}%0A- Topik: ${encodeURIComponent(interest)}%0A- Pesan: ${encodeURIComponent(message)}`;
-        window.open(`https://wa.me/${siteConfig.whatsappNumber}?text=${formattedMsg}`, '_blank');
+        window.open(`https://wa.me/${whatsappNumber}?text=${formattedMsg}`, '_blank');
     };
 
     return (
@@ -75,7 +81,7 @@ export default function Contact() {
                             </svg>
                         </div>
                         <h3 className="font-serif font-bold text-base text-piaud-slate">Lokasi Kampus</h3>
-                        <p className="text-xs text-piaud-slate-muted leading-relaxed">{siteConfig.campusAddress}</p>
+                        <p className="text-xs text-piaud-slate-muted leading-relaxed">{campusAddress}</p>
                     </div>
 
                     <div className="bg-piaud-ivory rounded-lg p-6 border border-piaud-border shadow-soft hover:shadow-card hover:-translate-y-1 transition-all space-y-2 group">
@@ -87,12 +93,12 @@ export default function Contact() {
                         <h3 className="font-serif font-bold text-base text-piaud-slate">WhatsApp PMB</h3>
                         <p className="text-xs text-piaud-slate-muted">Respon cepat via admin resmi prodi</p>
                         <a
-                            href={createWhatsAppLink("Halo Admin, saya ingin konsultasi pendaftaran")}
+                            href={createWhatsAppLink("Halo Admin, saya ingin konsultasi pendaftaran", siteSettings?.whatsapp_number)}
                             target="_blank"
                             rel="noopener noreferrer"
                             className="inline-block text-xs font-bold text-[#0F4C3A] hover:text-[#0A3427] hover:underline pt-1 transition-colors"
                         >
-                            +{siteConfig.whatsappNumber} &rarr;
+                            +{whatsappNumber} &rarr;
                         </a>
                     </div>
 
@@ -104,7 +110,7 @@ export default function Contact() {
                         </div>
                         <h3 className="font-serif font-bold text-base text-piaud-slate">Telepon Kantor</h3>
                         <p className="text-xs text-piaud-slate-muted">Layanan kantor fakultas tarbiyah</p>
-                        <p className="text-xs font-bold text-piaud-slate pt-1">{siteConfig.phone}</p>
+                        <p className="text-xs font-bold text-piaud-slate pt-1">{officePhone}</p>
                     </div>
 
                     <div className="bg-piaud-ivory rounded-lg p-6 border border-piaud-border shadow-soft hover:shadow-card hover:-translate-y-1 transition-all space-y-2 group">
@@ -115,7 +121,7 @@ export default function Contact() {
                             </svg>
                         </div>
                         <h3 className="font-serif font-bold text-base text-piaud-slate">Jam Kerja</h3>
-                        <p className="text-xs text-piaud-slate-muted leading-relaxed">{siteConfig.officeHours}</p>
+                        <p className="text-xs text-piaud-slate-muted leading-relaxed">{officeHours}</p>
                         <span className="inline-block text-[11px] font-bold text-[#0F4C3A] uppercase tracking-wider">
                             Layanan Terbuka
                         </span>

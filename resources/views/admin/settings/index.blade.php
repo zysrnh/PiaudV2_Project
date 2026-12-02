@@ -51,7 +51,7 @@
             <div class="grid grid-cols-1 md:grid-cols-2 gap-4">
                 <div>
                     <label class="block text-xs font-bold text-[#1B2A2F] mb-1">Nomor WhatsApp Resmi</label>
-                    <input type="text" name="whatsapp_number" value="{{ $settings['whatsapp_number'] ?? '6281220005678' }}"
+                    <input type="text" name="whatsapp_number" value="{{ $settings['whatsapp_number'] ?? '628119081122' }}"
                            class="neu-input w-full px-3.5 py-2.5 text-xs text-[#1B2A2F]" placeholder="628xxxxxxxxxx">
                     <span class="text-[10px] text-[#5C6B73]">Gunakan kode negara tanpa spasi atau strip (cth: 62812...)</span>
                 </div>

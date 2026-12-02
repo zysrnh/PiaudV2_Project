@@ -157,11 +157,23 @@ export const Footer: React.FC = () => {
                             Layanan Prodi
                         </h3>
                         <ul className="space-y-2 text-xs text-piaud-ivory/80">
-                            {siteConfig.footerLinks.portal.map((link) => (
-                                <li key={link.label}>
-                                    {renderLink(link)}
-                                </li>
-                            ))}
+                            {siteConfig.footerLinks.portal.map((link) => {
+                                const resolvedLink = link.label === 'PMB Online IAI Persis'
+                                    ? {
+                                        ...link,
+                                        href: createWhatsAppLink(
+                                            "Halo Admin, saya ingin info pendaftaran PMB PIAUD",
+                                            siteSettings?.whatsapp_number
+                                        ),
+                                    }
+                                    : link;
+
+                                return (
+                                    <li key={link.label}>
+                                        {renderLink(resolvedLink)}
+                                    </li>
+                                );
+                            })}
                         </ul>
                     </div>
                 </div>

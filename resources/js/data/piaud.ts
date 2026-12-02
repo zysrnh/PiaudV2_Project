@@ -154,10 +154,19 @@ export interface SiteConfig {
 }
 
 // Nomor WhatsApp resmi dari profil database
-export const WHATSAPP_NUMBER = "6281220005678";
+export const WHATSAPP_NUMBER = "628119081122";
 
-export function createWhatsAppLink(message: string): string {
-    return `https://wa.me/${WHATSAPP_NUMBER}?text=${encodeURIComponent(message)}`;
+export function normalizeWhatsAppNumber(raw?: string | null): string {
+    const digits = (raw ?? "").replace(/\D/g, "");
+    if (!digits) return WHATSAPP_NUMBER;
+    if (digits.startsWith("0")) return `62${digits.slice(1)}`;
+    if (digits.startsWith("8")) return `62${digits}`;
+    return digits;
+}
+
+export function createWhatsAppLink(message: string, customNumber?: string | null): string {
+    const number = normalizeWhatsAppNumber(customNumber);
+    return `https://wa.me/${number}?text=${encodeURIComponent(message)}`;
 }
 
 export const siteConfig: SiteConfig = {
