@@ -58,12 +58,18 @@ class SyncBuildCommand extends Command
         $this->line("-------------------------------------------------");
 
         // 3. Target tujuan build HANYA yang tepat di samping index.php
+        $parentRoot = dirname(base_path());
+        $hasParentWebRoot = ($parentRoot !== base_path() && is_file($parentRoot . DIRECTORY_SEPARATOR . 'index.php'));
+
         $buildDestinations = [
             base_path('build'),
         ];
 
         if (File::isDirectory(base_path('Uploads'))) {
             $buildDestinations[] = base_path('Uploads' . DIRECTORY_SEPARATOR . 'build');
+        }
+        if ($hasParentWebRoot) {
+            $buildDestinations[] = $parentRoot . DIRECTORY_SEPARATOR . 'build';
         }
 
         foreach ($buildDestinations as $dest) {
@@ -96,6 +102,9 @@ class SyncBuildCommand extends Command
             if (File::isDirectory(base_path('Uploads'))) {
                 $imgDestinations[] = base_path('Uploads' . DIRECTORY_SEPARATOR . 'images');
             }
+            if ($hasParentWebRoot) {
+                $imgDestinations[] = $parentRoot . DIRECTORY_SEPARATOR . 'images';
+            }
 
             foreach ($imgDestinations as $imgDest) {
                 if (realpath($imgDest) === realpath($sourceImages)) {
@@ -124,6 +133,9 @@ class SyncBuildCommand extends Command
             if (File::isDirectory(base_path('Uploads'))) {
                 $faviconDestinations[] = base_path('Uploads' . DIRECTORY_SEPARATOR . 'favicon.ico');
             }
+            if ($hasParentWebRoot) {
+                $faviconDestinations[] = $parentRoot . DIRECTORY_SEPARATOR . 'favicon.ico';
+            }
 
             foreach ($faviconDestinations as $favDest) {
                 if (realpath($favDest) === realpath($sourceFavicon)) {
@@ -148,6 +160,9 @@ class SyncBuildCommand extends Command
             ];
             if (File::isDirectory(base_path('Uploads'))) {
                 $mediaDestinations[] = base_path('Uploads' . DIRECTORY_SEPARATOR . 'media');
+            }
+            if ($hasParentWebRoot) {
+                $mediaDestinations[] = $parentRoot . DIRECTORY_SEPARATOR . 'media';
             }
 
             foreach ($mediaDestinations as $mediaDest) {

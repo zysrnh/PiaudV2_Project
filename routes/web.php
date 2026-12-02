@@ -500,6 +500,20 @@ Route::get('/favicon.ico', function () {
     ]);
 });
 
+// Fallback penyajian folder /images/ jika web root berada di parent directory
+Route::get('/images/{path}', function (string $path) {
+    $cleanPath = ltrim(str_replace(['..', '\\'], ['', '/'], $path), '/');
+    $fullPath = public_path('images/' . $cleanPath);
+
+    if (!is_file($fullPath)) {
+        abort(404);
+    }
+
+    return response()->file($fullPath, [
+        'Cache-Control' => 'public, max-age=31536000',
+    ]);
+})->where('path', '.*');
+
 // Fallback penyajian file public storage (mengatasi symlink public/storage yang tidak aktif di cPanel)
 Route::get('/storage/{path}', function (string $path) {
     $cleanPath = ltrim(str_replace(['..', '\\'], ['', '/'], $path), '/');
