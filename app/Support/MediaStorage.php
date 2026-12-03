@@ -32,7 +32,12 @@ class MediaStorage
             $extraRoots[] = base_path('Uploads' . DIRECTORY_SEPARATOR . 'media');
         }
         $parentRoot = dirname(base_path());
-        if ($parentRoot !== base_path() && is_file($parentRoot . DIRECTORY_SEPARATOR . 'index.php')) {
+        $hasParentWebRoot = $parentRoot !== base_path() && (
+            is_file($parentRoot . DIRECTORY_SEPARATOR . 'index.php')
+            || is_file($parentRoot . DIRECTORY_SEPARATOR . '.htaccess')
+            || strtolower(basename(base_path())) === 'uploads'
+        );
+        if ($hasParentWebRoot) {
             $extraRoots[] = $parentRoot . DIRECTORY_SEPARATOR . 'media';
         }
 
@@ -67,7 +72,12 @@ class MediaStorage
                 base_path('Uploads' . DIRECTORY_SEPARATOR . 'media' . DIRECTORY_SEPARATOR . $relative),
             ];
             $parentRoot = dirname(base_path());
-            if ($parentRoot !== base_path() && is_file($parentRoot . DIRECTORY_SEPARATOR . 'index.php')) {
+            $hasParentWebRoot = $parentRoot !== base_path() && (
+                is_file($parentRoot . DIRECTORY_SEPARATOR . 'index.php')
+                || is_file($parentRoot . DIRECTORY_SEPARATOR . '.htaccess')
+                || strtolower(basename(base_path())) === 'uploads'
+            );
+            if ($hasParentWebRoot) {
                 $candidates[] = $parentRoot . DIRECTORY_SEPARATOR . 'media' . DIRECTORY_SEPARATOR . $relative;
             }
             foreach ($candidates as $path) {

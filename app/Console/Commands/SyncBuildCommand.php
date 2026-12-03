@@ -57,9 +57,13 @@ class SyncBuildCommand extends Command
         $this->line("Jumlah Berkas : <fg=yellow>{$totalFiles} file</>");
         $this->line("-------------------------------------------------");
 
-        // 3. Target tujuan build HANYA yang tepat di samping index.php
+        // 3. Target tujuan build HANYA yang tepat di samping index.php / web root domain
         $parentRoot = dirname(base_path());
-        $hasParentWebRoot = ($parentRoot !== base_path() && is_file($parentRoot . DIRECTORY_SEPARATOR . 'index.php'));
+        $hasParentWebRoot = $parentRoot !== base_path() && (
+            is_file($parentRoot . DIRECTORY_SEPARATOR . 'index.php')
+            || is_file($parentRoot . DIRECTORY_SEPARATOR . '.htaccess')
+            || strtolower(basename(base_path())) === 'uploads'
+        );
 
         $buildDestinations = [
             base_path('build'),
