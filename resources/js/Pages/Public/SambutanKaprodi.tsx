@@ -4,9 +4,30 @@ import PublicLayout from '@/Layouts/PublicLayout';
 import { Photo } from '@/Components/Public/Photo';
 import { siteConfig, createWhatsAppLink } from '@/data/piaud';
 
-export default function SambutanKaprodi() {
+interface DbPageProps {
+    title?: string;
+    slug?: string;
+    content?: string;
+    meta_description?: string;
+}
+
+interface DbKaprodiProps {
+    name?: string;
+    role?: string;
+    expertise?: string;
+    photo_url?: string;
+}
+
+export default function SambutanKaprodi({ dbPage, dbKaprodi }: { dbPage?: DbPageProps | null; dbKaprodi?: DbKaprodiProps | null }) {
     const { siteSettings } = usePage().props as { siteSettings?: Record<string, string> };
     const waLink = createWhatsAppLink("Halo Admin, saya ingin konsultasi mengenai program studi S1 PIAUD IAI Persis Bandung.", siteSettings?.whatsapp_number);
+
+    const kaprodiPhoto = dbKaprodi?.photo_url || siteConfig.kaprodi.photoUrl;
+    const kaprodiName = dbKaprodi?.name || siteConfig.kaprodi.name;
+    const kaprodiRole = dbKaprodi?.role || siteConfig.kaprodi.title;
+    const kaprodiExpertise = dbKaprodi?.expertise || 'Psikologi Perkembangan Anak & Kurikulum PAUD Islami';
+    const hasDbSpeech = Boolean(dbPage?.content && dbPage.content.trim().length > 0);
+    const isHtmlSpeech = Boolean(dbPage?.content && /<[a-z][\s\S]*>/i.test(dbPage.content));
 
     const [inView, setInView] = useState<Record<string, boolean>>({
         header: true,
@@ -69,18 +90,18 @@ export default function SambutanKaprodi() {
                         <figure className="neu-card card-interactive rounded-2xl p-4 sm:p-5 group">
                             <div className="overflow-hidden rounded-xl border border-[#E3DAC7]">
                                 <Photo
-                                    src={siteConfig.kaprodi.photoUrl}
-                                    alt={`Foto ${siteConfig.kaprodi.name}`}
+                                    src={kaprodiPhoto}
+                                    alt={`Foto ${kaprodiName}`}
                                     aspectRatio="3/4"
                                     className="w-full h-auto rounded-xl shadow-soft"
                                 />
                             </div>
                             <figcaption className="mt-4 space-y-1 text-center">
                                 <h2 className="font-serif font-bold text-lg sm:text-xl text-piaud-slate group-hover:text-[#0F4C3A] transition-colors">
-                                    {siteConfig.kaprodi.name}
+                                    {kaprodiName}
                                 </h2>
                                 <p className="text-xs text-[#C2613A] font-bold">
-                                    {siteConfig.kaprodi.title}
+                                    {kaprodiRole}
                                 </p>
                                 <p className="text-xs text-piaud-slate-muted pt-1 border-t border-[#E3DAC7]">
                                     Fakultas Tarbiyah · IAI Persis Bandung
@@ -96,7 +117,7 @@ export default function SambutanKaprodi() {
                             <div className="space-y-2">
                                 <div>
                                     <span className="font-bold text-piaud-slate block">Keahlian Akademik:</span>
-                                    <span>Psikologi Perkembangan Anak &amp; Kurikulum PAUD Islami</span>
+                                    <span>{kaprodiExpertise}</span>
                                 </div>
                                 <div>
                                     <span className="font-bold text-piaud-slate block">Fokus Riset:</span>
@@ -149,7 +170,19 @@ export default function SambutanKaprodi() {
                                 &ldquo;{siteConfig.kaprodi.pullQuote}&rdquo;
                             </blockquote>
 
-                            {/* Speech Paragraphs */}
+                            {/* Speech Paragraphs (Dinamis dari Admin -> Profil & Halaman jika tersedia) */}
+                            {hasDbSpeech ? (
+                                isHtmlSpeech ? (
+                                    <div
+                                        className="prose prose-sm sm:prose-base max-w-none text-piaud-slate-muted leading-relaxed font-sans"
+                                        dangerouslySetInnerHTML={{ __html: dbPage?.content || '' }}
+                                    />
+                                ) : (
+                                    <div className="space-y-4 text-sm sm:text-base text-piaud-slate-muted leading-relaxed font-sans whitespace-pre-line">
+                                        {dbPage?.content}
+                                    </div>
+                                )
+                            ) : (
                             <div className="space-y-4 text-sm sm:text-base text-piaud-slate-muted leading-relaxed font-sans">
                                 <p>
                                     Puji syukur senantiasa kita panjatkan ke hadirat Allah Subhanahu wa Ta'ala atas limpahan rahmat, taufiq, dan hidayah-Nya. Shalawat serta salam semoga tercurah limpahkan kepada uswatun hasanah kita, Nabi Muhammad Shallallahu 'Alaihi Wasallam, para keluarga, sahabat, dan pengikutnya hingga akhir zaman.
@@ -175,6 +208,7 @@ export default function SambutanKaprodi() {
                                     Semoga Allah Subhanahu wa Ta'ala senantiasa meridhoi setiap langkah dan amal ibadah kita semua.
                                 </p>
                             </div>
+                            )}
 
                             {/* Sign-off */}
                             <div className="pt-6 border-t border-[#E3DAC7] flex flex-col sm:flex-row sm:items-end justify-between gap-6">
@@ -191,7 +225,7 @@ export default function SambutanKaprodi() {
                                         Ketua Program Studi S1 PIAUD
                                     </p>
                                     <p className="font-serif font-bold text-base sm:text-lg text-piaud-slate">
-                                        {siteConfig.kaprodi.name}
+                                        {kaprodiName}
                                     </p>
                                     <p className="text-xs text-[#C2613A] font-semibold">
                                         IAI Persis Bandung

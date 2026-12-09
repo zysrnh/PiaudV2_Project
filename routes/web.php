@@ -81,8 +81,23 @@ Route::get('/profil', function () {
 
 Route::get('/sambutan-kaprodi', function () {
     $dbPage = \App\Models\Page::where('slug', 'sambutan-kaprodi')->where('is_published', true)->first(['title', 'slug', 'content', 'meta_description']);
+    $dbKaprodi = \App\Models\Lecturer::where('is_active', true)
+        ->where(function ($q) {
+            $q->where('role', 'like', '%Ketua Program Studi%')
+              ->orWhere('role', 'like', '%Kaprodi%');
+        })
+        ->orderBy('order')
+        ->first(['name', 'role', 'expertise', 'photo_url']);
+
+    if (!$dbKaprodi) {
+        $dbKaprodi = \App\Models\Lecturer::where('is_active', true)
+            ->orderBy('order')
+            ->first(['name', 'role', 'expertise', 'photo_url']);
+    }
+
     return Inertia::render('Public/SambutanKaprodi', [
         'dbPage' => $dbPage,
+        'dbKaprodi' => $dbKaprodi,
     ]);
 })->name('sambutan.kaprodi');
 
