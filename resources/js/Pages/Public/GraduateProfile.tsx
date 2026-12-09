@@ -3,8 +3,17 @@ import { Head, Link, usePage } from '@inertiajs/react';
 import PublicLayout from '@/Layouts/PublicLayout';
 import { siteConfig, createWhatsAppLink } from '@/data/piaud';
 
-export default function GraduateProfile() {
+interface DbPageProps {
+    title?: string;
+    slug?: string;
+    content?: string;
+    meta_description?: string;
+}
+
+export default function GraduateProfile({ dbPage }: { dbPage?: DbPageProps | null }) {
     const { siteSettings } = usePage().props as { siteSettings?: Record<string, string> };
+    const hasDbContent = Boolean(dbPage?.content && dbPage.content.trim().length > 0);
+    const isHtmlContent = Boolean(dbPage?.content && /<[a-z][\s\S]*>/i.test(dbPage.content));
     const waLink = createWhatsAppLink("Halo Admin, saya ingin konsultasi mengenai prospek karir dan profil lulusan S1 PIAUD IAI Persis Bandung.", siteSettings?.whatsapp_number);
 
     const [inView, setInView] = useState<Record<string, boolean>>({
@@ -211,6 +220,30 @@ export default function GraduateProfile() {
                         </div>
                     </div>
                 </section>
+
+                {/* 2b. Konten Dinamis dari Admin (Profil & Halaman: profil-lulusan) */}
+                {hasDbContent && (
+                    <section data-section="db-page" className="neu-card rounded-2xl p-6 sm:p-8 border border-[#E3DAC7] bg-[#FAF6EC] space-y-4">
+                        <div className="border-b border-[#E3DAC7] pb-3">
+                            <span className="text-xs font-bold tracking-widest text-[#C2613A] uppercase block mb-1">
+                                Dokumen Resmi Program Studi
+                            </span>
+                            <h2 className="font-serif text-xl sm:text-2xl font-bold text-piaud-slate">
+                                {dbPage?.title || 'Profil Lulusan Program Studi'}
+                            </h2>
+                        </div>
+                        {isHtmlContent ? (
+                            <div
+                                className="prose prose-sm sm:prose-base max-w-none text-piaud-slate overflow-x-auto prose-headings:font-serif prose-headings:text-[#0F4C3A] prose-table:w-full prose-th:bg-[#0F4C3A] prose-th:text-white prose-th:px-4 prose-th:py-2.5 prose-td:px-4 prose-td:py-2.5 prose-td:border-b prose-td:border-[#E3DAC7]"
+                                dangerouslySetInnerHTML={{ __html: dbPage?.content || '' }}
+                            />
+                        ) : (
+                            <div className="text-sm text-piaud-slate leading-relaxed whitespace-pre-line">
+                                {dbPage?.content}
+                            </div>
+                        )}
+                    </section>
+                )}
 
                 {/* 3. Deep Dive 4 Profil Utama */}
                 <section data-section="profiles" className="space-y-8">

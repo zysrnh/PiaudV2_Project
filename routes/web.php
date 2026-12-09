@@ -73,19 +73,31 @@ Route::get('/', function () {
 })->name('home');
 
 Route::get('/profil', function () {
-    return Inertia::render('Public/Profile');
+    $dbPage = \App\Models\Page::where('slug', 'visi-misi')->where('is_published', true)->first(['title', 'slug', 'content', 'meta_description']);
+    return Inertia::render('Public/Profile', [
+        'dbPage' => $dbPage,
+    ]);
 })->name('profile');
 
 Route::get('/sambutan-kaprodi', function () {
-    return Inertia::render('Public/SambutanKaprodi');
+    $dbPage = \App\Models\Page::where('slug', 'sambutan-kaprodi')->where('is_published', true)->first(['title', 'slug', 'content', 'meta_description']);
+    return Inertia::render('Public/SambutanKaprodi', [
+        'dbPage' => $dbPage,
+    ]);
 })->name('sambutan.kaprodi');
 
 Route::get('/akademik', function () {
-    return Inertia::render('Public/Academic');
+    $dbPage = \App\Models\Page::where('slug', 'kurikulum')->where('is_published', true)->first(['title', 'slug', 'content', 'meta_description']);
+    return Inertia::render('Public/Academic', [
+        'dbPage' => $dbPage,
+    ]);
 })->name('academic');
 
 Route::get('/profil-lulusan', function () {
-    return Inertia::render('Public/GraduateProfile');
+    $dbPage = \App\Models\Page::where('slug', 'profil-lulusan')->where('is_published', true)->first(['title', 'slug', 'content', 'meta_description']);
+    return Inertia::render('Public/GraduateProfile', [
+        'dbPage' => $dbPage,
+    ]);
 })->name('graduate.profile');
 
 Route::get('/laboratorium-ape', function () {
@@ -381,7 +393,38 @@ Route::get('/deploy-helper/{secret}', function ($secret) {
         }
     };
 
+    $doCleanup = function () use (&$log) {
+        try {
+            $tempDir = storage_path('app/temp_git_sync');
+            if (\Illuminate\Support\Facades\File::isDirectory($tempDir)) {
+                \Illuminate\Support\Facades\File::deleteDirectory($tempDir);
+                $log[] = "🗑️ Dihapus: storage/app/temp_git_sync";
+            }
+            $viewsDir = storage_path('framework/views');
+            if (\Illuminate\Support\Facades\File::isDirectory($viewsDir)) {
+                foreach (\Illuminate\Support\Facades\File::glob($viewsDir . DIRECTORY_SEPARATOR . '*.php') as $viewFile) {
+                    @unlink($viewFile);
+                }
+                $log[] = "🗑️ Cache Blade views dibersihkan.";
+            }
+            $logsDir = storage_path('logs');
+            if (\Illuminate\Support\Facades\File::isDirectory($logsDir)) {
+                foreach (\Illuminate\Support\Facades\File::glob($logsDir . DIRECTORY_SEPARATOR . '*.log') as $logFile) {
+                    @unlink($logFile);
+                }
+                $log[] = "🗑️ File log dibersihkan.";
+            }
+        } catch (\Throwable $e) {
+            $log[] = "❌ [CLEANUP ERROR] " . $e->getMessage();
+        }
+    };
+
     switch ($action) {
+        case 'cleanup':
+            $doCleanup();
+            $doSeed();
+            $doOptimize();
+            break;
         case 'migrate':
             $doMigrate();
             break;

@@ -4,8 +4,17 @@ import PublicLayout from '@/Layouts/PublicLayout';
 import { Photo } from '@/Components/Public/Photo';
 import { siteConfig, createWhatsAppLink } from '@/data/piaud';
 
-export default function Profile() {
+interface DbPageProps {
+    title?: string;
+    slug?: string;
+    content?: string;
+    meta_description?: string;
+}
+
+export default function Profile({ dbPage }: { dbPage?: DbPageProps | null }) {
     const { siteSettings } = usePage().props as { siteSettings?: Record<string, string> };
+    const hasDbVisiMisi = Boolean(dbPage?.content && dbPage.content.trim().length > 0);
+    const isHtmlVisiMisi = Boolean(dbPage?.content && /<[a-z][\s\S]*>/i.test(dbPage.content));
     const waLink = createWhatsAppLink("Halo Admin, saya ingin mengetahui lebih banyak tentang Profil Prodi S1 PIAUD IAI Persis Bandung.", siteSettings?.whatsapp_number);
 
     const [inView, setInView] = useState<Record<string, boolean>>({
@@ -114,7 +123,29 @@ export default function Profile() {
                     </div>
                 </section>
 
-                {/* 2. Visi & Misi */}
+                {/* 2. Visi & Misi (Dinamis dari Admin -> Profil & Halaman jika tersedia) */}
+                {hasDbVisiMisi ? (
+                    <section id="visi-misi" data-section="visi-misi" className="neu-card rounded-2xl p-6 sm:p-10 border border-[#E3DAC7] bg-[#FAF6EC] space-y-5">
+                        <div className="border-b border-[#E3DAC7] pb-4">
+                            <span className="text-xs font-bold tracking-widest text-[#C2613A] uppercase block mb-1">
+                                Dokumen Resmi Program Studi
+                            </span>
+                            <h2 className="font-serif text-2xl sm:text-3xl font-bold text-piaud-slate">
+                                {dbPage?.title || 'Visi, Misi & Visi Keilmuan Program Studi'}
+                            </h2>
+                        </div>
+                        {isHtmlVisiMisi ? (
+                            <div
+                                className="prose prose-sm sm:prose-base max-w-none text-piaud-slate prose-headings:font-serif prose-headings:text-[#0F4C3A] prose-blockquote:border-l-[#C2613A] prose-blockquote:font-serif prose-blockquote:italic prose-li:text-piaud-slate-muted"
+                                dangerouslySetInnerHTML={{ __html: dbPage?.content || '' }}
+                            />
+                        ) : (
+                            <div className="text-sm sm:text-base text-piaud-slate leading-relaxed whitespace-pre-line">
+                                {dbPage?.content}
+                            </div>
+                        )}
+                    </section>
+                ) : (
                 <section id="visi-misi" data-section="visi-misi" className="grid grid-cols-1 lg:grid-cols-12 gap-8 items-stretch">
                     {/* Visi Card */}
                     <div className={`lg:col-span-5 h-full ${inView['visi-misi'] ? 'animate-slide-left' : ''}`}>
@@ -205,6 +236,7 @@ export default function Profile() {
                         </div>
                     </div>
                 </section>
+                )}
 
                 {/* 3. Nilai Dasar & Legalitas */}
                 <section data-section="legalitas" className="neu-card rounded-2xl p-6 sm:p-10 md:p-12 border border-[#E3DAC7]">

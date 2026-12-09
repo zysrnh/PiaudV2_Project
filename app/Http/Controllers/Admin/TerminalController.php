@@ -296,6 +296,50 @@ TXT;
                 ]);
             }
 
+            // 3b. Command khusus: piaud:cleanup (bersihkan temp_git_sync, cache view, log, seed, sync:build, optimize:clear)
+            if ($command === 'piaud:cleanup') {
+                $log = [];
+                $tempSyncDir = storage_path('app/temp_git_sync');
+                if (File::isDirectory($tempSyncDir)) {
+                    File::deleteDirectory($tempSyncDir);
+                    $log[] = "🗑️ Dihapus: storage/app/temp_git_sync";
+                }
+
+                $viewsDir = storage_path('framework/views');
+                if (File::isDirectory($viewsDir)) {
+                    foreach (File::glob($viewsDir . DIRECTORY_SEPARATOR . '*.php') as $viewFile) {
+                        @unlink($viewFile);
+                    }
+                    $log[] = "🗑️ Cache Blade views dibersihkan.";
+                }
+
+                $logsDir = storage_path('logs');
+                if (File::isDirectory($logsDir)) {
+                    foreach (File::glob($logsDir . DIRECTORY_SEPARATOR . '*.log') as $logFile) {
+                        @unlink($logFile);
+                    }
+                    $log[] = "🗑️ File log dibersihkan.";
+                }
+
+                Artisan::call('db:seed', ['--class' => 'PiaudDataSeeder', '--force' => true]);
+                $log[] = "✅ PiaudDataSeeder selesai:\n" . trim(Artisan::output());
+
+                Artisan::call('sync:build');
+                $log[] = "✅ sync:build selesai:\n" . trim(Artisan::output());
+
+                Artisan::call('optimize:clear');
+                $log[] = "✅ optimize:clear selesai:\n" . trim(Artisan::output());
+
+                $elapsed = number_format(microtime(true) - $startTime, 2) . 's';
+                return response()->json([
+                    'success' => true,
+                    'command' => $rawCommand,
+                    'output' => implode("\n\n", $log),
+                    'execution_time' => $elapsed,
+                    'exit_code' => 0,
+                ]);
+            }
+
             // 4. Eksekusi Artisan Command Standar (sync:build, migrate, db:seed, optimize:clear, dll)
             $parts = explode(' ', $command);
             $mainCommand = array_shift($parts);
