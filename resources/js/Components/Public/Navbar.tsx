@@ -216,7 +216,7 @@ export const Navbar: React.FC = () => {
                     {/* Desktop CTA Action Button: Standar Daftar PMB */}
                     <div className="ml-2.5 pl-3 border-l border-[#E3DAC7]">
                         <a
-                            href={waLink}
+                            href="https://iaipibdg.sevimaplatform.com/spmbfront/"
                             target="_blank"
                             rel="noopener noreferrer"
                             className="inline-flex items-center gap-1.5 bg-[#0F4C3A] hover:bg-[#0A3427] text-white text-xs font-bold px-4 py-2.5 rounded-lg shadow-sm hover:shadow transition-all duration-200 active:scale-95"
@@ -355,7 +355,7 @@ export const Navbar: React.FC = () => {
                         {/* Mobile Drawer CTA Button */}
                         <div className="pt-3">
                             <a
-                                href={waLink}
+                                href="https://iaipibdg.sevimaplatform.com/spmbfront/"
                                 target="_blank"
                                 rel="noopener noreferrer"
                                 className="w-full flex items-center justify-center gap-2 bg-[#0F4C3A] hover:bg-[#0A3427] text-white text-xs font-bold py-3 px-4 rounded-xl shadow-sm transition-colors"

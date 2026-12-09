@@ -98,7 +98,7 @@ export default function Welcome({ dbLecturers, dbArticles, dbGalleries, dbQuickL
         {
             id: 5,
             title: 'PMB Online',
-            url: 'https://pmb.iaipibandung.ac.id',
+            url: 'https://iaipibdg.sevimaplatform.com/spmbfront/',
             logoUrl: null,
             showTitle: true,
         },

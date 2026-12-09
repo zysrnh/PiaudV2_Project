@@ -481,7 +481,7 @@ export const siteConfig: SiteConfig = {
         ],
         portal: [
             { label: "Jurnal PIAUDKU", href: "https://journal.iaipibandung.ac.id/index.php/piaudku/index" },
-            { label: "PMB Online IAI Persis", href: createWhatsAppLink("Halo Admin, saya ingin info pendaftaran PMB PIAUD") },
+            { label: "PMB Online IAI Persis", href: "https://iaipibdg.sevimaplatform.com/spmbfront/" },
             { label: "Sistem Informasi Akademik", href: "https://siakad.iaipibandung.ac.id" },
             { label: "Kontak & Layanan Prodi", href: "/kontak" },
         ],
