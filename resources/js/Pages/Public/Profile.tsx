@@ -69,61 +69,7 @@ export default function Profile({ dbPage }: { dbPage?: DbPageProps | null }) {
             </div>
 
             <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-12 md:py-16 space-y-14">
-                {/* 1. Sambutan Kaprodi */}
-                <section id="sambutan" data-section="sambutan" className="neu-card rounded-2xl p-6 sm:p-10 md:p-12 border border-[#E3DAC7]">
-                    <div className="grid grid-cols-1 lg:grid-cols-12 gap-8 sm:gap-10 lg:gap-12 items-center">
-                        {/* Kaprodi Photo Card with Decoupled Smooth Hover */}
-                        <div className={`lg:col-span-4 ${inView.sambutan ? 'animate-slide-left' : ''}`}>
-                            <figure className="neu-card card-interactive rounded-2xl p-3 sm:p-4 group">
-                                <div className="overflow-hidden rounded-xl border border-[#E3DAC7]">
-                                    <Photo
-                                        src={siteConfig.kaprodi.photoUrl}
-                                        alt={`Foto ${siteConfig.kaprodi.name}`}
-                                        aspectRatio="3/4"
-                                        className="w-full h-auto rounded-xl shadow-soft"
-                                    />
-                                </div>
-                                <figcaption className="mt-3.5 space-y-1 text-center">
-                                    <h3 className="font-serif font-bold text-base sm:text-lg text-piaud-slate group-hover:text-[#0F4C3A] transition-colors">
-                                        {siteConfig.kaprodi.name}
-                                    </h3>
-                                    <p className="text-xs text-[#C2613A] font-bold">
-                                        {siteConfig.kaprodi.title}
-                                    </p>
-                                    <p className="text-xs text-piaud-slate-muted pt-1 border-t border-[#E3DAC7]">
-                                        Fakultas Tarbiyah · IAI Persis Bandung
-                                    </p>
-                                </figcaption>
-                            </figure>
-                        </div>
-
-                        {/* Editorial Text */}
-                        <div className={`lg:col-span-8 space-y-5 ${inView.sambutan ? 'animate-slide-right delay-1' : ''}`}>
-                            <h2 className="font-serif text-2xl sm:text-3xl font-bold text-piaud-slate leading-snug">
-                                Melahirkan Pendidik yang Menanamkan Tauhid &amp; Adab Sejak Usia Emas
-                            </h2>
-                            <blockquote className="font-serif text-base sm:text-lg text-piaud-slate font-bold leading-relaxed border-l-4 border-[#C2613A] pl-4 py-1">
-                                &ldquo;{siteConfig.kaprodi.pullQuote}&rdquo;
-                            </blockquote>
-                            <div className="space-y-3.5 text-sm sm:text-base text-piaud-slate-muted leading-relaxed">
-                                {siteConfig.kaprodi.content.map((p, idx) => (
-                                    <p key={idx}>{p}</p>
-                                ))}
-                            </div>
-                            <div className="pt-2">
-                                <Link
-                                    href="/sambutan-kaprodi"
-                                    className="inline-flex items-center gap-2 text-xs font-bold text-[#0F4C3A] hover:text-[#0A3427] transition-colors group cursor-pointer"
-                                >
-                                    <span>Buka Halaman Khusus Sambutan Kaprodi</span>
-                                    <span className="transform group-hover:translate-x-1.5 transition-transform duration-300 ease-out">→</span>
-                                </Link>
-                            </div>
-                        </div>
-                    </div>
-                </section>
-
-                {/* 2. Visi & Misi (Dinamis dari Admin -> Profil & Halaman jika tersedia) */}
+                {/* 1. Visi & Misi (Dinamis dari Admin -> Profil & Halaman jika tersedia) */}
                 {hasDbVisiMisi ? (
                     <section id="visi-misi" data-section="visi-misi" className="neu-card rounded-2xl p-6 sm:p-10 border border-[#E3DAC7] bg-[#FAF6EC] space-y-5">
                         <div className="border-b border-[#E3DAC7] pb-4">
