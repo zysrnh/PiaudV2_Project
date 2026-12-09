@@ -63,12 +63,17 @@ Route::get('/', function () {
         ->pluck('value', 'key')
         ->toArray();
 
+    $dbHeroBanner = \App\Models\Banner::where('is_active', true)
+        ->orderBy('order')
+        ->first(['title', 'subtitle', 'photo_url']);
+
     return Inertia::render('Welcome', [
         'dbLecturers' => $lecturers,
         'dbArticles' => $articles,
         'dbGalleries' => $galleries,
         'dbQuickLinks' => $quickLinks,
         'homeSettings' => $homeSettings,
+        'dbHeroBanner' => $dbHeroBanner,
     ]);
 })->name('home');
 

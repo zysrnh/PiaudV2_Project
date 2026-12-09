@@ -42,9 +42,14 @@ interface WelcomeProps {
         showTitle: boolean;
     }>;
     homeSettings?: Record<string, string>;
+    dbHeroBanner?: {
+        title?: string;
+        subtitle?: string | null;
+        photo_url?: string;
+    } | null;
 }
 
-export default function Welcome({ dbLecturers, dbArticles, dbGalleries, dbQuickLinks, homeSettings }: WelcomeProps) {
+export default function Welcome({ dbLecturers, dbArticles, dbGalleries, dbQuickLinks, homeSettings, dbHeroBanner }: WelcomeProps) {
     // Dynamic values from database with clean fallbacks
     const heroTagline = homeSettings?.home_hero_tagline || siteConfig.hero.tagline;
     const heroHeading = homeSettings?.home_hero_heading || siteConfig.hero.heading;
@@ -271,8 +276,8 @@ export default function Welcome({ dbLecturers, dbArticles, dbGalleries, dbQuickL
                                 <figure className="neu-card card-interactive rounded-2xl p-3 sm:p-4 group overflow-hidden">
                                     <div className="w-full min-h-[300px] sm:min-h-[360px] overflow-hidden rounded-xl border border-[#E3DAC7] bg-[#F2ECE0]">
                                         <Photo
-                                            src={siteConfig.hero.photoUrl}
-                                            alt={siteConfig.hero.photoAlt}
+                                            src={dbHeroBanner?.photo_url || siteConfig.hero.photoUrl}
+                                            alt={dbHeroBanner?.title || siteConfig.hero.photoAlt}
                                             priority={true}
                                             aspectRatio="auto"
                                             className="w-full h-full object-cover rounded-xl shadow-soft"
@@ -280,7 +285,7 @@ export default function Welcome({ dbLecturers, dbArticles, dbGalleries, dbQuickL
                                     </div>
                                     <figcaption className="mt-3 px-1 text-center">
                                         <p className="text-xs text-piaud-slate font-semibold">
-                                            Praktikum &amp; Pembelajaran Interaktif Mahasiswa S1 PIAUD
+                                            {dbHeroBanner?.title || 'Praktikum & Pembelajaran Interaktif Mahasiswa S1 PIAUD'}
                                         </p>
                                     </figcaption>
                                 </figure>
