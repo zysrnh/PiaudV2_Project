@@ -119,21 +119,32 @@ export default function Profile() {
                     {/* Visi Card */}
                     <div className={`lg:col-span-5 h-full ${inView['visi-misi'] ? 'animate-slide-left' : ''}`}>
                         <div className="neu-card-emerald card-interactive rounded-2xl p-7 sm:p-10 flex flex-col justify-between h-full group cursor-pointer">
-                            <div className="space-y-4">
-                                <span className="text-xs font-bold tracking-widest text-[#E3DAC7] uppercase block">
-                                    Visi Keislaman 2030
-                                </span>
-                                <h2 className="font-serif text-2xl sm:text-3xl font-bold leading-tight text-white group-hover:text-emerald-100 transition-colors">
-                                    Visi Program Studi S1 PIAUD
-                                </h2>
-                                <p className="text-sm sm:text-base text-white/90 leading-relaxed font-serif italic border-l-2 border-[#C2613A] pl-4">
-                                    &ldquo;Menjadi program studi yang unggul dan kompetitif di tingkat nasional dalam pengembangan ilmu pendidikan Islam anak usia dini yang berkarakter Qur'ani dan berjiwa technopreneur edukatif pada tahun 2030.&rdquo;
-                                </p>
+                            <div className="space-y-6">
+                                <div className="space-y-3">
+                                    <span className="text-xs font-bold tracking-widest text-[#E3DAC7] uppercase block">
+                                        Visi Program Studi (2043)
+                                    </span>
+                                    <h2 className="font-serif text-2xl sm:text-3xl font-bold leading-tight text-white group-hover:text-emerald-100 transition-colors">
+                                        Visi Program Studi S1 PIAUD
+                                    </h2>
+                                    <p className="text-sm sm:text-base text-white/90 leading-relaxed font-serif italic border-l-2 border-[#C2613A] pl-4">
+                                        &ldquo;Menjadi Program Studi unggul dalam pengembangan pendidik PIAUD yang profesional, inovatif, dan berkarakter tafaquh fiddin pada tahun 2043.&rdquo;
+                                    </p>
+                                </div>
+
+                                <div className="pt-5 border-t border-white/20 space-y-2">
+                                    <span className="text-xs font-bold tracking-widest text-[#E3DAC7] uppercase block">
+                                        Visi Keilmuan Program Studi
+                                    </span>
+                                    <p className="text-sm text-white/90 leading-relaxed font-serif italic border-l-2 border-[#E3DAC7]/60 pl-4">
+                                        &ldquo;Mengembangkan keilmuan Pendidikan Islam Anak Usia Dini yang integratif, holistik, dan berbasis tafaqquh fid-dīn.&rdquo;
+                                    </p>
+                                </div>
                             </div>
 
                             <div className="mt-8 pt-6 border-t border-white/20 text-xs text-white/80 space-y-2">
-                                <p className="font-bold text-white uppercase tracking-wider text-[11px]">Target Capaian 2030:</p>
-                                <p className="leading-relaxed">Akreditasi Unggul · Pusat Riset APE Berkelanjutan · Kemitraan PAUD &amp; RA Nasional</p>
+                                <p className="font-bold text-white uppercase tracking-wider text-[11px]">Arah Keilmuan 2043:</p>
+                                <p className="leading-relaxed">Profesional · Inovatif · Berkarakter Tafaqquh Fid-Dīn</p>
                             </div>
                         </div>
                     </div>
@@ -146,31 +157,31 @@ export default function Profile() {
                                     Misi Program Studi
                                 </h2>
                                 <p className="text-xs sm:text-sm text-piaud-slate-muted mt-1">
-                                    Empat pilar komitmen tridharma perguruan tinggi berlandaskan Al-Qur'an dan Sunnah.
+                                    Empat komitmen utama penyelenggaraan pendidikan, penelitian, pengabdian, dan tata kelola Prodi S1 PIAUD.
                                 </p>
                             </div>
 
                             <div className="space-y-3.5">
                                 {[
                                     {
-                                        no: "01",
-                                        title: "Pendidikan & Pengajaran Integratif",
-                                        desc: "Menyelenggarakan pembelajaran berkualitas yang memadukan pedagogi PAUD modern dengan nilai-nilai aqidah, ibadah, dan akhlak berlandaskan Al-Qur'an dan Sunnah.",
+                                        no: "a",
+                                        title: "Pendidikan PIAUD Bermutu & Tafaqquh Fid-Dīn",
+                                        desc: "Menyelenggarakan pendidikan PIAUD yang bermutu, ramah anak, inklusif, berbasis perkembangan, dan berlandaskan tafaqquh fid-dīn.",
                                     },
                                     {
-                                        no: "02",
-                                        title: "Penelitian Ilmiah & Terapan",
-                                        desc: "Melakukan riset terapan di bidang psikologi perkembangan anak usia dini, asesmen tumbuh kembang, dan inovasi pembuatan Alat Permainan Edukatif (APE).",
+                                        no: "b",
+                                        title: "Penelitian Relevan & Kontekstual",
+                                        desc: "Mengembangkan penelitian PIAUD yang relevan dengan perkembangan anak, keluarga, sekolah, teknologi, budaya, dan kebutuhan masyarakat.",
                                     },
                                     {
-                                        no: "03",
-                                        title: "Pengabdian Masyarakat Bermakna",
-                                        desc: "Membina dan memberdayakan satuan RA/TK/PAUD serta memberikan pendampingan parenting Islami kepada keluarga dan komunitas masyarakat muslim.",
+                                        no: "c",
+                                        title: "Pengabdian Masyarakat & Penguatan PAUD",
+                                        desc: "Menyelenggarakan pengabdian kepada masyarakat dalam bentuk edukasi, pendampingan, literasi pengasuhan, perlindungan anak, dan penguatan layanan PAUD.",
                                     },
                                     {
-                                        no: "04",
-                                        title: "Kemitraan & Tata Kelola Unggul",
-                                        desc: "Membangun jejaring kolaborasi nasional dan internasional dengan lembaga pendidikan AUD serta mewujudkan tata kelola prodi yang transparan dan akuntabel.",
+                                        no: "d",
+                                        title: "Tata Kelola Efektif & Berkelanjutan",
+                                        desc: "Mengembangkan tata kelola program studi yang efektif, akuntabel, berbasis data, dan berorientasi pada peningkatan mutu berkelanjutan.",
                                     },
                                 ].map((misi) => (
                                     <div

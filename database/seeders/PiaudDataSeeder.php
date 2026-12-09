@@ -11,6 +11,7 @@ use App\Models\Category;
 use App\Models\Article;
 use App\Models\GalleryCategory;
 use App\Models\Gallery;
+use App\Models\Page;
 
 class PiaudDataSeeder extends Seeder
 {
@@ -305,6 +306,105 @@ class PiaudDataSeeder extends Seeder
 
         foreach ($quickLinks as $ql) {
             \App\Models\QuickLink::updateOrCreate(['title' => $ql['title']], $ql);
+        }
+
+        // 8. Pages (Visi Misi, Profil Lulusan, Sambutan Kaprodi, Kurikulum)
+        $visiMisiContent = <<<HTML
+<h3>1. Visi Program Studi</h3>
+<blockquote>&ldquo;Menjadi Program Studi unggul dalam pengembangan pendidik PIAUD yang profesional, inovatif, dan berkarakter tafaquh fiddin pada tahun 2043.&rdquo;</blockquote>
+
+<h3>2. Visi Keilmuan Program Studi</h3>
+<blockquote>&ldquo;Mengembangkan keilmuan Pendidikan Islam Anak Usia Dini yang integratif, holistik, dan berbasis tafaqquh fid-dīn.&rdquo;</blockquote>
+
+<h3>3. Misi Program Studi</h3>
+<ol type="a">
+    <li>Menyelenggarakan pendidikan PIAUD yang bermutu, ramah anak, inklusif, berbasis perkembangan, dan berlandaskan tafaqquh fid-dīn.</li>
+    <li>Mengembangkan penelitian PIAUD yang relevan dengan perkembangan anak, keluarga, sekolah, teknologi, budaya, dan kebutuhan masyarakat.</li>
+    <li>Menyelenggarakan pengabdian kepada masyarakat dalam bentuk edukasi, pendampingan, literasi pengasuhan, perlindungan anak, dan penguatan layanan PAUD.</li>
+    <li>Mengembangkan tata kelola program studi yang efektif, akuntabel, berbasis data, dan berorientasi pada peningkatan mutu berkelanjutan.</li>
+</ol>
+HTML;
+
+        $profilLulusanContent = <<<HTML
+<h3>4. Profil Lulusan</h3>
+<table>
+    <thead>
+        <tr>
+            <th>Kode</th>
+            <th>Profil</th>
+            <th>Deskripsi</th>
+        </tr>
+    </thead>
+    <tbody>
+        <tr>
+            <td><strong>PL-1</strong></td>
+            <td>Pendidik PIAUD Profesional</td>
+            <td>Mampu merancang, melaksanakan, dan mengevaluasi pembelajaran anak usia dini yang islami, berbasis perkembangan, bermain, aman, inklusif, dan reflektif.</td>
+        </tr>
+        <tr>
+            <td><strong>PL-2</strong></td>
+            <td>Pengelola/Administrator PAUD</td>
+            <td>Mampu mendukung pengelolaan satuan PAUD, lingkungan belajar, administrasi, supervisi, komunikasi, dan penjaminan mutu.</td>
+        </tr>
+        <tr>
+            <td><strong>PL-3</strong></td>
+            <td>Fasilitator Pengasuhan dan Perlindungan Anak</td>
+            <td>Mampu mendampingi keluarga dan komunitas dalam pengasuhan, deteksi dini, kesehatan-nutrisi, hak dan perlindungan anak, serta bimbingan dasar.</td>
+        </tr>
+        <tr>
+            <td><strong>PL-4</strong></td>
+            <td>Asisten Peneliti dan Pengembang Pembelajaran PAUD</td>
+            <td>Mampu melakukan penelitian dasar, mengolah data, mengembangkan media/model pembelajaran, dan mengomunikasikan hasil secara ilmiah.</td>
+        </tr>
+        <tr>
+            <td><strong>PL-5</strong></td>
+            <td>Edupreneur Bidang PAUD</td>
+            <td>Mampu merancang layanan, media, produk, atau program edukatif yang inovatif, etis, relevan, dan berkelanjutan.</td>
+        </tr>
+    </tbody>
+</table>
+HTML;
+
+        $pagesToUpsert = [
+            [
+                'slug' => 'visi-misi',
+                'title' => 'Visi, Misi & Visi Keilmuan Program Studi',
+                'content' => $visiMisiContent,
+                'meta_description' => 'Visi Program Studi 2043, Visi Keilmuan, dan Misi Program Studi S1 PIAUD IAI Persis Bandung.',
+                'is_published' => true,
+            ],
+            [
+                'slug' => 'profil-lulusan',
+                'title' => 'Profil Lulusan Program Studi (PL-1 s/d PL-5)',
+                'content' => $profilLulusanContent,
+                'meta_description' => 'Profil lulusan resmi Program Studi S1 PIAUD IAI Persis Bandung (PL-1 sampai PL-5).',
+                'is_published' => true,
+            ],
+        ];
+
+        foreach ($pagesToUpsert as $p) {
+            Page::updateOrCreate(['slug' => $p['slug']], $p);
+        }
+
+        $otherDefaultPages = [
+            [
+                'slug' => 'sambutan-kaprodi',
+                'title' => 'Sambutan Ketua Program Studi',
+                'content' => '<p>Assalamu’alaikum Warahmatullahi Wabarakatuh.</p><p>Selamat datang di Program Studi Pendidikan Islam Anak Usia Dini (PIAUD) Fakultas Tarbiyah IAI Persis Bandung. Kami berkomitmen mendidik calon pendidik anak usia dini yang berkarakter islami, berwawasan luas, dan kompeten dalam stimulasi perkembangan anak.</p>',
+                'meta_description' => 'Sambutan resmi Ketua Program Studi S1 PIAUD IAI Persis Bandung.',
+                'is_published' => true,
+            ],
+            [
+                'slug' => 'kurikulum',
+                'title' => 'Struktur Kurikulum & Mata Kuliah',
+                'content' => '<p>Kurikulum S1 PIAUD memadukan kompetensi pedagogik modern dengan nilai-nilai kepersisan dan pendidikan akhlak anak usia dini. Total beban studi 144 SKS terdistribusi dalam 8 semester dengan penekanan pada praktik lapangan dan laboratorium APE.</p>',
+                'meta_description' => 'Kurikulum dan sebaran mata kuliah Program Studi S1 PIAUD.',
+                'is_published' => true,
+            ],
+        ];
+
+        foreach ($otherDefaultPages as $p) {
+            Page::firstOrCreate(['slug' => $p['slug']], $p);
         }
     }
 }

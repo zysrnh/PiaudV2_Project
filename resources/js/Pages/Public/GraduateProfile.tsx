@@ -34,74 +34,87 @@ export default function GraduateProfile() {
     const profiles = [
         {
             icon: "👩‍🏫",
-            title: "Pendidik RA / TK / PAUD Profesional",
-            badge: "Pilar Utama Pedagogik",
-            role: "Guru Sentra & Wali Kelas Unggulan",
-            desc: "Pendidik anak usia dini berakhlakul karimah yang menguasai metodologi pembelajaran ramah anak, kurikulum berbasis fitrah, serta pemanfaatan media edukatif kontekstual.",
+            title: "PL-1 · Pendidik PIAUD Profesional",
+            badge: "Kode: PL-1",
+            role: "Pendidik Anak Usia Dini Islami",
+            desc: "Mampu merancang, melaksanakan, dan mengevaluasi pembelajaran anak usia dini yang islami, berbasis perkembangan, bermain, aman, inklusif, dan reflektif.",
             competencies: [
-                "Perancangan modul ajar berbasis kurikulum merdeka & kurikulum khas Persatuan Islam",
-                "Manajemen kelas ramah anak dengan pendekatan sentra dan loose parts",
-                "Asesmen autentik perkembangan kognitif, fisik-motorik, bahasa, dan sosio-emosional anak",
-                "Metodologi tahfidz & pengenalan dasar Al-Qur'an usia dini yang menyenangkan",
+                "Perancangan modul ajar islami berbasis tahap perkembangan anak",
+                "Pembelajaran berbasis bermain, aman, inklusif, dan reflektif",
+                "Evaluasi autentik proses dan capaian perkembangan anak usia dini",
             ],
             careerTracks: [
                 "Guru Kelas / Sentra di RA & TK Islam",
-                "Pendidik Kelompok Bermain (KB) & Tempat Penitipan Anak (TPA)",
-                "Tutor Lembaga Pendidikan Non-Formal Anak",
+                "Pendidik Kelompok Bermain (KB) & TPA",
+                "Tutor Pendidikan Anak Usia Dini",
             ],
         },
         {
             icon: "🏢",
-            title: "Kepala & Pengelola Satuan PAUD",
-            badge: "Pilar Manajerial",
-            role: "Leader & Manajer Lembaga PAUD",
-            desc: "Pimpinan satuan pendidikan anak usia dini yang memiliki kecakapan manajerial, kepemimpinan transformatif, tata kelola akreditasi, dan kewirausahaan institusi.",
+            title: "PL-2 · Pengelola/Administrator PAUD",
+            badge: "Kode: PL-2",
+            role: "Manajer & Administrator Satuan PAUD",
+            desc: "Mampu mendukung pengelolaan satuan PAUD, lingkungan belajar, administrasi, supervisi, komunikasi, dan penjaminan mutu.",
             competencies: [
-                "Manajemen kelembagaan satuan PAUD/RA berbasis standar BAN-PDM",
-                "Tata kelola keuangan, administrasi kepegawaian, dan penyusunan RAPBS",
-                "Supervisi pedagogik guru dan evaluasi program pembelajaran semesteran",
-                "Pembangunan jejaring kemitraan strategis dengan orang tua dan instansi pemerintah",
+                "Pengelolaan satuan PAUD dan penataan lingkungan belajar kondusif",
+                "Administrasi lembaga, supervisi, dan komunikasi kelembagaan",
+                "Implementasi sistem penjaminan mutu satuan pendidikan AUD",
             ],
             careerTracks: [
-                "Kepala Sekolah RA / TK / KB Islam",
-                "Manajer Operasional Daycare & Sentra Edukasi Anak",
-                "Pengawas & Konsultan Tata Kelola Lembaga PAUD",
-            ],
-        },
-        {
-            icon: "🧸",
-            title: "Technopreneur & Desainer Media APE",
-            badge: "Pilar Kreatif & Industri",
-            role: "Inovator Alat Permainan Edukatif",
-            desc: "Wirausahawan edukasi yang memadukan kreativitas estetika, pedagogi anak, dan prinsip technopreneurship untuk merancang media belajar dan mainan edukatif ramah anak.",
-            competencies: [
-                "Rancang bangun Alat Permainan Edukatif (APE) berbasis bahan alam dan loose parts",
-                "Produksi buku cerita anak Islami bergambar (children picture book)",
-                "Pengembangan konten digital interaktif, animasi edukasi, dan aplikasi parenting",
-                "Pemasaran produk edukasi, sertifikasi standar keamanan SNI mainan, dan branding",
-            ],
-            careerTracks: [
-                "Owner / Desainer Studio Produksi APE",
-                "Penulis & Ilustrator Buku Bacaan Anak Usia Dini",
-                "Content Creator & Edu-influencer Pendidikan Anak",
+                "Kepala Sekolah / Pengelola RA & TK",
+                "Administrator Lembaga PAUD / Daycare",
+                "Staf Penjaminan Mutu Pendidikan AUD",
             ],
         },
         {
             icon: "🤝",
-            title: "Konsultan Parenting & Tumbuh Kembang",
-            badge: "Pilar Konseling & Dakwah",
-            role: "Fasilitator Keluarga Sakinah",
-            desc: "Konselor dan mitra orang tua yang memiliki keahlian dalam pendampingan pengasuhan anak usia emas, deteksi dini kebutuhan khusus, dan konseling keluarga Islami.",
+            title: "PL-3 · Fasilitator Pengasuhan dan Perlindungan Anak",
+            badge: "Kode: PL-3",
+            role: "Pendamping Keluarga & Perlindungan Anak",
+            desc: "Mampu mendampingi keluarga dan komunitas dalam pengasuhan, deteksi dini, kesehatan-nutrisi, hak dan perlindungan anak, serta bimbingan dasar.",
             competencies: [
-                "Deteksi dini dan skrining tumbuh kembang anak usia 0-6 tahun (DDST & Denver II)",
-                "Konseling pengasuhan berbasis sunnah nabawiyah dan psikologi perkembangan modern",
-                "Penyelenggaraan kelas parenting, workshop keayahbundaan, dan mediasi stimulasi anak",
-                "Rujukan awal penanganan anak dengan hambatan sensori atau neurodevelopmental",
+                "Pendampingan pengasuhan keluarga dan literasi parenting komunitas",
+                "Deteksi dini tumbuh kembang serta pemantauan kesehatan-nutrisi anak",
+                "Advokasi hak dan perlindungan anak serta bimbingan dasar",
             ],
             careerTracks: [
-                "Konsultan Tumbuh Kembang di Klinik / Pusat Terapi Anak",
-                "Narasumber & Fasilitator Parenting Komunitas & Lembaga Dakwah",
-                "Trainer Pengasuhan Anak Usia Emas bagi Orang Tua Muda",
+                "Fasilitator Parenting & Komunitas Keluarga",
+                "Pendamping Program Perlindungan & Kesehatan Anak",
+                "Konselor Dasar Tumbuh Kembang AUD",
+            ],
+        },
+        {
+            icon: "🔬",
+            title: "PL-4 · Asisten Peneliti dan Pengembang Pembelajaran PAUD",
+            badge: "Kode: PL-4",
+            role: "Peneliti Pemula & Pengembang Media/Model",
+            desc: "Mampu melakukan penelitian dasar, mengolah data, mengembangkan media/model pembelajaran, dan mengomunikasikan hasil secara ilmiah.",
+            competencies: [
+                "Pelaksanaan penelitian dasar dan pengolahan data bidang PAUD",
+                "Pengembangan media dan model pembelajaran inovatif AUD",
+                "Penulisan dan komunikasi hasil kajian secara ilmiah",
+            ],
+            careerTracks: [
+                "Asisten Peneliti Pendidikan Anak Usia Dini",
+                "Pengembang Kurikulum, Modul, & Media Pembelajaran",
+                "Penulis Karya Ilmiah & Konten Akademik AUD",
+            ],
+        },
+        {
+            icon: "💡",
+            title: "PL-5 · Edupreneur Bidang PAUD",
+            badge: "Kode: PL-5",
+            role: "Wirausahawan Layanan & Produk Edukatif PAUD",
+            desc: "Mampu merancang layanan, media, produk, atau program edukatif yang inovatif, etis, relevan, dan berkelanjutan.",
+            competencies: [
+                "Perancangan layanan dan program edukatif PAUD yang inovatif",
+                "Pengembangan media dan produk edukatif yang etis dan relevan",
+                "Pengelolaan usaha edukasi anak usia dini secara berkelanjutan",
+            ],
+            careerTracks: [
+                "Founder Layanan / Sentra Edukasi Anak",
+                "Produsen Media & Alat Permainan Edukatif (APE)",
+                "Pengembang Produk & Program Edukasi Anak",
             ],
         },
     ];
@@ -206,7 +219,7 @@ export default function GraduateProfile() {
                             Bidang Pekerjaan &amp; Keahlian
                         </span>
                         <h2 className="font-serif text-2xl sm:text-3xl font-bold text-piaud-slate">
-                            Empat Profil Utama Lulusan
+                            Profil Lulusan Program Studi (PL-1 s/d PL-5)
                         </h2>
                         <p className="text-xs sm:text-sm text-piaud-slate-muted leading-relaxed">
                             Kurikulum dirancang holistik agar lulusan tidak hanya terpaku menjadi pengajar di kelas, tetapi juga mampu memimpin institusi dan berwirausaha secara mandiri.
