@@ -63,9 +63,13 @@ Route::get('/', function () {
         ->pluck('value', 'key')
         ->toArray();
 
-    $dbHeroBanner = \App\Models\Banner::where('is_active', true)
+    $activeBanners = \App\Models\Banner::where('is_active', true)
         ->orderBy('order')
-        ->first(['title', 'subtitle', 'photo_url']);
+        ->take(2)
+        ->get(['title', 'subtitle', 'photo_url']);
+
+    $dbHeroBanner = $activeBanners->get(0);
+    $dbAboutBanner = $activeBanners->get(1);
 
     return Inertia::render('Welcome', [
         'dbLecturers' => $lecturers,
@@ -74,6 +78,7 @@ Route::get('/', function () {
         'dbQuickLinks' => $quickLinks,
         'homeSettings' => $homeSettings,
         'dbHeroBanner' => $dbHeroBanner,
+        'dbAboutBanner' => $dbAboutBanner,
     ]);
 })->name('home');
 

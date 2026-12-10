@@ -47,9 +47,14 @@ interface WelcomeProps {
         subtitle?: string | null;
         photo_url?: string;
     } | null;
+    dbAboutBanner?: {
+        title?: string;
+        subtitle?: string | null;
+        photo_url?: string;
+    } | null;
 }
 
-export default function Welcome({ dbLecturers, dbArticles, dbGalleries, dbQuickLinks, homeSettings, dbHeroBanner }: WelcomeProps) {
+export default function Welcome({ dbLecturers, dbArticles, dbGalleries, dbQuickLinks, homeSettings, dbHeroBanner, dbAboutBanner }: WelcomeProps) {
     // Dynamic values from database with clean fallbacks
     const heroTagline = homeSettings?.home_hero_tagline || siteConfig.hero.tagline;
     const heroHeading = homeSettings?.home_hero_heading || siteConfig.hero.heading;
@@ -346,15 +351,15 @@ export default function Welcome({ dbLecturers, dbArticles, dbGalleries, dbQuickL
                                 <figure className="neu-card card-interactive rounded-2xl p-4 group overflow-hidden">
                                     <div className="overflow-hidden rounded-xl border border-[#E3DAC7]">
                                         <Photo
-                                            src="/images/piaud/Foto-Kegiatan-2.jpg"
-                                            alt="Kegiatan Pembelajaran Mahasiswa PIAUD"
+                                            src={dbAboutBanner?.photo_url || "/images/piaud/Foto-Kegiatan-2.jpg"}
+                                            alt={dbAboutBanner?.title || "Kegiatan Pembelajaran Mahasiswa PIAUD"}
                                             aspectRatio="4/3"
                                             className="w-full h-auto rounded-xl shadow-soft"
                                         />
                                     </div>
                                     <figcaption className="mt-3.5 space-y-1 px-1">
                                         <p className="font-serif font-bold text-sm sm:text-base text-piaud-slate">
-                                            Mendampingi Anak Tumbuh dengan Ilmu &amp; Akhlak
+                                            {homeSettings?.home_about_caption || dbAboutBanner?.title || 'Mendampingi Anak Tumbuh dengan Ilmu & Akhlak'}
                                         </p>
                                         <p className="text-xs text-piaud-slate-muted">
                                             Fakultas Tarbiyah · IAI Persis Bandung (Terakreditasi Baik LAMDIK)

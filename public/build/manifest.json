@@ -1,320 +1,320 @@
 {
-  "_AuthenticatedLayout-3rVUE75t.js": {
-    "file": "assets/AuthenticatedLayout-3rVUE75t.js",
+  "_AuthenticatedLayout-CnsvKGXW.js": {
+    "file": "assets/AuthenticatedLayout-CnsvKGXW.js",
     "name": "AuthenticatedLayout",
     "imports": [
       "resources/js/app.tsx",
-      "_transition-ChpU-HlW.js"
+      "_transition-9Q5uK145.js"
     ]
   },
-  "_GuestLayout-CGTQHrGv.js": {
-    "file": "assets/GuestLayout-CGTQHrGv.js",
+  "_GuestLayout-Dl76YGQ2.js": {
+    "file": "assets/GuestLayout-Dl76YGQ2.js",
     "name": "GuestLayout",
     "imports": [
       "resources/js/app.tsx"
     ]
   },
-  "_InputLabel-xxjpy7SF.js": {
-    "file": "assets/InputLabel-xxjpy7SF.js",
+  "_InputLabel-C1K2hgNM.js": {
+    "file": "assets/InputLabel-C1K2hgNM.js",
     "name": "InputLabel",
     "imports": [
       "resources/js/app.tsx"
     ]
   },
-  "_Photo-BrLgU5al.js": {
-    "file": "assets/Photo-BrLgU5al.js",
+  "_Photo-Cm6v_h01.js": {
+    "file": "assets/Photo-Cm6v_h01.js",
     "name": "Photo",
     "imports": [
       "resources/js/app.tsx"
     ]
   },
-  "_PrimaryButton-Ck25aYko.js": {
-    "file": "assets/PrimaryButton-Ck25aYko.js",
+  "_PrimaryButton-CFspWS-V.js": {
+    "file": "assets/PrimaryButton-CFspWS-V.js",
     "name": "PrimaryButton",
     "imports": [
       "resources/js/app.tsx"
     ]
   },
-  "_PublicLayout-DhgjzYNe.js": {
-    "file": "assets/PublicLayout-DhgjzYNe.js",
+  "_PublicLayout-DpeKtRam.js": {
+    "file": "assets/PublicLayout-DpeKtRam.js",
     "name": "PublicLayout",
     "imports": [
       "resources/js/app.tsx",
-      "_ScrollProgress-Brhy-wQB.js"
+      "_ScrollProgress-COvh3fRP.js"
     ]
   },
-  "_ScrollProgress-Brhy-wQB.js": {
-    "file": "assets/ScrollProgress-Brhy-wQB.js",
+  "_ScrollProgress-COvh3fRP.js": {
+    "file": "assets/ScrollProgress-COvh3fRP.js",
     "name": "ScrollProgress",
     "imports": [
       "resources/js/app.tsx"
     ]
   },
-  "_TextInput-Dg8k2j-h.js": {
-    "file": "assets/TextInput-Dg8k2j-h.js",
+  "_TextInput-B5ejXrXU.js": {
+    "file": "assets/TextInput-B5ejXrXU.js",
     "name": "TextInput",
     "imports": [
       "resources/js/app.tsx"
     ]
   },
-  "_transition-ChpU-HlW.js": {
-    "file": "assets/transition-ChpU-HlW.js",
+  "_transition-9Q5uK145.js": {
+    "file": "assets/transition-9Q5uK145.js",
     "name": "transition",
     "imports": [
       "resources/js/app.tsx"
     ]
   },
   "resources/js/Pages/Auth/ConfirmPassword.tsx": {
-    "file": "assets/ConfirmPassword-BOf9I9Ds.js",
+    "file": "assets/ConfirmPassword-y1D0JzPM.js",
     "name": "ConfirmPassword",
     "src": "resources/js/Pages/Auth/ConfirmPassword.tsx",
     "isDynamicEntry": true,
     "imports": [
       "resources/js/app.tsx",
-      "_TextInput-Dg8k2j-h.js",
-      "_InputLabel-xxjpy7SF.js",
-      "_PrimaryButton-Ck25aYko.js",
-      "_GuestLayout-CGTQHrGv.js"
+      "_TextInput-B5ejXrXU.js",
+      "_InputLabel-C1K2hgNM.js",
+      "_PrimaryButton-CFspWS-V.js",
+      "_GuestLayout-Dl76YGQ2.js"
     ]
   },
   "resources/js/Pages/Auth/ForgotPassword.tsx": {
-    "file": "assets/ForgotPassword-Dx2k3Gi1.js",
+    "file": "assets/ForgotPassword-Dl5pFaaZ.js",
     "name": "ForgotPassword",
     "src": "resources/js/Pages/Auth/ForgotPassword.tsx",
     "isDynamicEntry": true,
     "imports": [
       "resources/js/app.tsx",
-      "_TextInput-Dg8k2j-h.js",
-      "_PrimaryButton-Ck25aYko.js",
-      "_GuestLayout-CGTQHrGv.js"
+      "_TextInput-B5ejXrXU.js",
+      "_PrimaryButton-CFspWS-V.js",
+      "_GuestLayout-Dl76YGQ2.js"
     ]
   },
   "resources/js/Pages/Auth/Login.tsx": {
-    "file": "assets/Login-6j3UXWGw.js",
+    "file": "assets/Login-rpHWUh9C.js",
     "name": "Login",
     "src": "resources/js/Pages/Auth/Login.tsx",
     "isDynamicEntry": true,
     "imports": [
       "resources/js/app.tsx",
-      "_TextInput-Dg8k2j-h.js",
-      "_InputLabel-xxjpy7SF.js",
-      "_GuestLayout-CGTQHrGv.js"
+      "_TextInput-B5ejXrXU.js",
+      "_InputLabel-C1K2hgNM.js",
+      "_GuestLayout-Dl76YGQ2.js"
     ]
   },
   "resources/js/Pages/Auth/Register.tsx": {
-    "file": "assets/Register-D7GtR_c-.js",
+    "file": "assets/Register-CNc5Qk8C.js",
     "name": "Register",
     "src": "resources/js/Pages/Auth/Register.tsx",
     "isDynamicEntry": true,
     "imports": [
       "resources/js/app.tsx",
-      "_TextInput-Dg8k2j-h.js",
-      "_InputLabel-xxjpy7SF.js",
-      "_PrimaryButton-Ck25aYko.js",
-      "_GuestLayout-CGTQHrGv.js"
+      "_TextInput-B5ejXrXU.js",
+      "_InputLabel-C1K2hgNM.js",
+      "_PrimaryButton-CFspWS-V.js",
+      "_GuestLayout-Dl76YGQ2.js"
     ]
   },
   "resources/js/Pages/Auth/ResetPassword.tsx": {
-    "file": "assets/ResetPassword-BsA8qC4C.js",
+    "file": "assets/ResetPassword-BWqg4pXH.js",
     "name": "ResetPassword",
     "src": "resources/js/Pages/Auth/ResetPassword.tsx",
     "isDynamicEntry": true,
     "imports": [
       "resources/js/app.tsx",
-      "_TextInput-Dg8k2j-h.js",
-      "_InputLabel-xxjpy7SF.js",
-      "_PrimaryButton-Ck25aYko.js",
-      "_GuestLayout-CGTQHrGv.js"
+      "_TextInput-B5ejXrXU.js",
+      "_InputLabel-C1K2hgNM.js",
+      "_PrimaryButton-CFspWS-V.js",
+      "_GuestLayout-Dl76YGQ2.js"
     ]
   },
   "resources/js/Pages/Auth/VerifyEmail.tsx": {
-    "file": "assets/VerifyEmail-BWafjJQM.js",
+    "file": "assets/VerifyEmail-C2MIuf1r.js",
     "name": "VerifyEmail",
     "src": "resources/js/Pages/Auth/VerifyEmail.tsx",
     "isDynamicEntry": true,
     "imports": [
       "resources/js/app.tsx",
-      "_PrimaryButton-Ck25aYko.js",
-      "_GuestLayout-CGTQHrGv.js"
+      "_PrimaryButton-CFspWS-V.js",
+      "_GuestLayout-Dl76YGQ2.js"
     ]
   },
   "resources/js/Pages/Dashboard.tsx": {
-    "file": "assets/Dashboard-D4AICmGC.js",
+    "file": "assets/Dashboard-Bt-2veu7.js",
     "name": "Dashboard",
     "src": "resources/js/Pages/Dashboard.tsx",
     "isDynamicEntry": true,
     "imports": [
       "resources/js/app.tsx",
-      "_AuthenticatedLayout-3rVUE75t.js"
+      "_AuthenticatedLayout-CnsvKGXW.js"
     ]
   },
   "resources/js/Pages/Profile/Edit.tsx": {
-    "file": "assets/Edit-SsTJm2hL.js",
+    "file": "assets/Edit-vbg4X9Un.js",
     "name": "Edit",
     "src": "resources/js/Pages/Profile/Edit.tsx",
     "isDynamicEntry": true,
     "imports": [
       "resources/js/app.tsx",
-      "_AuthenticatedLayout-3rVUE75t.js",
+      "_AuthenticatedLayout-CnsvKGXW.js",
       "resources/js/Pages/Profile/Partials/DeleteUserForm.tsx",
       "resources/js/Pages/Profile/Partials/UpdatePasswordForm.tsx",
       "resources/js/Pages/Profile/Partials/UpdateProfileInformationForm.tsx"
     ]
   },
   "resources/js/Pages/Profile/Partials/DeleteUserForm.tsx": {
-    "file": "assets/DeleteUserForm-DWTVnPzI.js",
+    "file": "assets/DeleteUserForm-XHMz037X.js",
     "name": "DeleteUserForm",
     "src": "resources/js/Pages/Profile/Partials/DeleteUserForm.tsx",
     "isDynamicEntry": true,
     "imports": [
       "resources/js/app.tsx",
-      "_TextInput-Dg8k2j-h.js",
-      "_InputLabel-xxjpy7SF.js",
-      "_transition-ChpU-HlW.js"
+      "_TextInput-B5ejXrXU.js",
+      "_InputLabel-C1K2hgNM.js",
+      "_transition-9Q5uK145.js"
     ]
   },
   "resources/js/Pages/Profile/Partials/UpdatePasswordForm.tsx": {
-    "file": "assets/UpdatePasswordForm-DZKSBa9T.js",
+    "file": "assets/UpdatePasswordForm-Cm1_VQXI.js",
     "name": "UpdatePasswordForm",
     "src": "resources/js/Pages/Profile/Partials/UpdatePasswordForm.tsx",
     "isDynamicEntry": true,
     "imports": [
       "resources/js/app.tsx",
-      "_TextInput-Dg8k2j-h.js",
-      "_InputLabel-xxjpy7SF.js",
-      "_PrimaryButton-Ck25aYko.js",
-      "_transition-ChpU-HlW.js"
+      "_TextInput-B5ejXrXU.js",
+      "_InputLabel-C1K2hgNM.js",
+      "_PrimaryButton-CFspWS-V.js",
+      "_transition-9Q5uK145.js"
     ]
   },
   "resources/js/Pages/Profile/Partials/UpdateProfileInformationForm.tsx": {
-    "file": "assets/UpdateProfileInformationForm-C4CFMH4D.js",
+    "file": "assets/UpdateProfileInformationForm-CY0mf-Fn.js",
     "name": "UpdateProfileInformationForm",
     "src": "resources/js/Pages/Profile/Partials/UpdateProfileInformationForm.tsx",
     "isDynamicEntry": true,
     "imports": [
       "resources/js/app.tsx",
-      "_TextInput-Dg8k2j-h.js",
-      "_InputLabel-xxjpy7SF.js",
-      "_PrimaryButton-Ck25aYko.js",
-      "_transition-ChpU-HlW.js"
+      "_TextInput-B5ejXrXU.js",
+      "_InputLabel-C1K2hgNM.js",
+      "_PrimaryButton-CFspWS-V.js",
+      "_transition-9Q5uK145.js"
     ]
   },
   "resources/js/Pages/Public/Academic.tsx": {
-    "file": "assets/Academic-BzZ8lMML.js",
+    "file": "assets/Academic-CQzW3ECz.js",
     "name": "Academic",
     "src": "resources/js/Pages/Public/Academic.tsx",
     "isDynamicEntry": true,
     "imports": [
       "resources/js/app.tsx",
-      "_ScrollProgress-Brhy-wQB.js",
-      "_PublicLayout-DhgjzYNe.js"
+      "_ScrollProgress-COvh3fRP.js",
+      "_PublicLayout-DpeKtRam.js"
     ]
   },
   "resources/js/Pages/Public/Articles.tsx": {
-    "file": "assets/Articles-BVT7BVAl.js",
+    "file": "assets/Articles-DoymjDh-.js",
     "name": "Articles",
     "src": "resources/js/Pages/Public/Articles.tsx",
     "isDynamicEntry": true,
     "imports": [
       "resources/js/app.tsx",
-      "_ScrollProgress-Brhy-wQB.js",
-      "_PublicLayout-DhgjzYNe.js",
-      "_Photo-BrLgU5al.js"
+      "_ScrollProgress-COvh3fRP.js",
+      "_PublicLayout-DpeKtRam.js",
+      "_Photo-Cm6v_h01.js"
     ]
   },
   "resources/js/Pages/Public/Contact.tsx": {
-    "file": "assets/Contact-B7wg0tno.js",
+    "file": "assets/Contact-CxO5Lua0.js",
     "name": "Contact",
     "src": "resources/js/Pages/Public/Contact.tsx",
     "isDynamicEntry": true,
     "imports": [
       "resources/js/app.tsx",
-      "_ScrollProgress-Brhy-wQB.js",
-      "_PublicLayout-DhgjzYNe.js"
+      "_ScrollProgress-COvh3fRP.js",
+      "_PublicLayout-DpeKtRam.js"
     ]
   },
   "resources/js/Pages/Public/Gallery.tsx": {
-    "file": "assets/Gallery-CCOQnVo3.js",
+    "file": "assets/Gallery-BJnPw8-B.js",
     "name": "Gallery",
     "src": "resources/js/Pages/Public/Gallery.tsx",
     "isDynamicEntry": true,
     "imports": [
       "resources/js/app.tsx",
-      "_ScrollProgress-Brhy-wQB.js",
-      "_PublicLayout-DhgjzYNe.js",
-      "_Photo-BrLgU5al.js"
+      "_ScrollProgress-COvh3fRP.js",
+      "_PublicLayout-DpeKtRam.js",
+      "_Photo-Cm6v_h01.js"
     ]
   },
   "resources/js/Pages/Public/GraduateProfile.tsx": {
-    "file": "assets/GraduateProfile-Bj2umBYi.js",
+    "file": "assets/GraduateProfile-rMrCX2j3.js",
     "name": "GraduateProfile",
     "src": "resources/js/Pages/Public/GraduateProfile.tsx",
     "isDynamicEntry": true,
     "imports": [
       "resources/js/app.tsx",
-      "_ScrollProgress-Brhy-wQB.js",
-      "_PublicLayout-DhgjzYNe.js"
+      "_ScrollProgress-COvh3fRP.js",
+      "_PublicLayout-DpeKtRam.js"
     ]
   },
   "resources/js/Pages/Public/LaboratoriumApe.tsx": {
-    "file": "assets/LaboratoriumApe-BdFCSGER.js",
+    "file": "assets/LaboratoriumApe-nosv9rcm.js",
     "name": "LaboratoriumApe",
     "src": "resources/js/Pages/Public/LaboratoriumApe.tsx",
     "isDynamicEntry": true,
     "imports": [
       "resources/js/app.tsx",
-      "_ScrollProgress-Brhy-wQB.js",
-      "_PublicLayout-DhgjzYNe.js"
+      "_ScrollProgress-COvh3fRP.js",
+      "_PublicLayout-DpeKtRam.js"
     ]
   },
   "resources/js/Pages/Public/Lecturers.tsx": {
-    "file": "assets/Lecturers-BSfLtttM.js",
+    "file": "assets/Lecturers-CmseRrtp.js",
     "name": "Lecturers",
     "src": "resources/js/Pages/Public/Lecturers.tsx",
     "isDynamicEntry": true,
     "imports": [
       "resources/js/app.tsx",
-      "_ScrollProgress-Brhy-wQB.js",
-      "_PublicLayout-DhgjzYNe.js",
-      "_Photo-BrLgU5al.js"
+      "_ScrollProgress-COvh3fRP.js",
+      "_PublicLayout-DpeKtRam.js",
+      "_Photo-Cm6v_h01.js"
     ]
   },
   "resources/js/Pages/Public/Profile.tsx": {
-    "file": "assets/Profile-CbJqNqDH.js",
+    "file": "assets/Profile-DKXQguVQ.js",
     "name": "Profile",
     "src": "resources/js/Pages/Public/Profile.tsx",
     "isDynamicEntry": true,
     "imports": [
       "resources/js/app.tsx",
-      "_ScrollProgress-Brhy-wQB.js",
-      "_PublicLayout-DhgjzYNe.js"
+      "_ScrollProgress-COvh3fRP.js",
+      "_PublicLayout-DpeKtRam.js"
     ]
   },
   "resources/js/Pages/Public/SambutanKaprodi.tsx": {
-    "file": "assets/SambutanKaprodi-CTIevgqw.js",
+    "file": "assets/SambutanKaprodi-CVduiqD-.js",
     "name": "SambutanKaprodi",
     "src": "resources/js/Pages/Public/SambutanKaprodi.tsx",
     "isDynamicEntry": true,
     "imports": [
       "resources/js/app.tsx",
-      "_ScrollProgress-Brhy-wQB.js",
-      "_PublicLayout-DhgjzYNe.js",
-      "_Photo-BrLgU5al.js"
+      "_ScrollProgress-COvh3fRP.js",
+      "_PublicLayout-DpeKtRam.js",
+      "_Photo-Cm6v_h01.js"
     ]
   },
   "resources/js/Pages/Welcome.tsx": {
-    "file": "assets/Welcome-Co-veEC6.js",
+    "file": "assets/Welcome-CJzssZYi.js",
     "name": "Welcome",
     "src": "resources/js/Pages/Welcome.tsx",
     "isDynamicEntry": true,
     "imports": [
       "resources/js/app.tsx",
-      "_ScrollProgress-Brhy-wQB.js",
-      "_Photo-BrLgU5al.js"
+      "_ScrollProgress-COvh3fRP.js",
+      "_Photo-Cm6v_h01.js"
     ]
   },
   "resources/js/app.tsx": {
-    "file": "assets/app-DhxB7MGs.js",
+    "file": "assets/app-ITw8vbbW.js",
     "name": "app",
     "src": "resources/js/app.tsx",
     "isEntry": true,
