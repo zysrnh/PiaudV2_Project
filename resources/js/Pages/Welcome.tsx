@@ -351,7 +351,7 @@ export default function Welcome({ dbLecturers, dbArticles, dbGalleries, dbQuickL
                                 <figure className="neu-card card-interactive rounded-2xl p-4 group overflow-hidden">
                                     <div className="overflow-hidden rounded-xl border border-[#E3DAC7]">
                                         <Photo
-                                            src={dbAboutBanner?.photo_url || "/images/piaud/Foto-Kegiatan-2.jpg"}
+                                            src={homeSettings?.home_about_photo || dbAboutBanner?.photo_url || "/images/piaud/Foto-Kegiatan-2.jpg"}
                                             alt={dbAboutBanner?.title || "Kegiatan Pembelajaran Mahasiswa PIAUD"}
                                             aspectRatio="4/3"
                                             className="w-full h-auto rounded-xl shadow-soft"

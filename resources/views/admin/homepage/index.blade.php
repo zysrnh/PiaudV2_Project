@@ -16,7 +16,7 @@
         </div>
     @endif
 
-    <form method="POST" action="{{ route('admin.homepage.update') }}" class="space-y-6">
+    <form method="POST" action="{{ route('admin.homepage.update') }}" enctype="multipart/form-data" class="space-y-6">
         @csrf
         @method('PUT')
 
@@ -171,6 +171,20 @@
                     <input type="text" name="home_about_caption" 
                            value="{{ $settings['home_about_caption'] ?? 'Mendampingi anak tumbuh dengan ilmu dan akhlak' }}"
                            class="neu-input w-full px-3.5 py-2.5 text-xs text-[#1B2A2F]">
+                </div>
+
+                <div>
+                    <label class="block text-xs font-bold text-[#1B2A2F] mb-1">Foto Bagian Tentang Kami (Mengenal PIAUD)</label>
+                    <div class="flex flex-col sm:flex-row sm:items-center gap-4 p-3.5 bg-[#FAF6EC] border border-[#E3DAC7] rounded-xl">
+                        <img src="{{ $settings['home_about_photo'] ?? '/images/piaud/Foto-Kegiatan-2.jpg' }}"
+                             alt="Foto Bagian Tentang Kami"
+                             class="w-32 h-24 object-cover rounded-lg border border-[#E3DAC7] shrink-0">
+                        <div class="space-y-1.5 flex-1">
+                            <input type="file" name="home_about_photo_file" accept="image/*"
+                                   class="neu-input w-full px-3 py-2 text-xs text-[#1B2A2F] bg-white">
+                            <p class="text-[11px] text-[#5C6B73]">Format: JPG, PNG, WebP (maks. 4MB). Kosongkan jika tidak ingin mengganti foto.</p>
+                        </div>
+                    </div>
                 </div>
             </div>
         </div>
