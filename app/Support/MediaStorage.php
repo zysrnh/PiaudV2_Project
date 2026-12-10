@@ -26,20 +26,16 @@ class MediaStorage
         $file->move($publicDir, $filename);
         $sourcePath = $publicDir . DIRECTORY_SEPARATOR . $filename;
 
-        // Sinkronkan juga ke root web cPanel (base_path/media, Uploads/media, & parent web root jika index.php ada di sana)
-        $extraRoots = [base_path('media')];
-        if (File::isDirectory(base_path('Uploads'))) {
-            $extraRoots[] = base_path('Uploads' . DIRECTORY_SEPARATOR . 'media');
-        }
+        // Sinkronkan juga ke root web cPanel (parent web root jika app di subfolder Uploads/, atau base_path/media)
         $parentRoot = dirname(base_path());
         $hasParentWebRoot = $parentRoot !== base_path() && (
             is_file($parentRoot . DIRECTORY_SEPARATOR . 'index.php')
             || is_file($parentRoot . DIRECTORY_SEPARATOR . '.htaccess')
             || strtolower(basename(base_path())) === 'uploads'
         );
-        if ($hasParentWebRoot) {
-            $extraRoots[] = $parentRoot . DIRECTORY_SEPARATOR . 'media';
-        }
+        $extraRoots = $hasParentWebRoot
+            ? [$parentRoot . DIRECTORY_SEPARATOR . 'media']
+            : [base_path('media')];
 
         foreach ($extraRoots as $root) {
             $destDir = $root . DIRECTORY_SEPARATOR . $folder;

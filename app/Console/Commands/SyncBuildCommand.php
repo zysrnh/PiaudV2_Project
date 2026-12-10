@@ -65,15 +65,20 @@ class SyncBuildCommand extends Command
             || strtolower(basename(base_path())) === 'uploads'
         );
 
-        $buildDestinations = [
-            base_path('build'),
-        ];
-
-        if (File::isDirectory(base_path('Uploads'))) {
-            $buildDestinations[] = base_path('Uploads' . DIRECTORY_SEPARATOR . 'build');
-        }
+        // Hapus folder duplikat nyasar (Uploads/Uploads, Uploads/build, Uploads/images) saat app berada di dalam subfolder Uploads/
         if ($hasParentWebRoot) {
-            $buildDestinations[] = $parentRoot . DIRECTORY_SEPARATOR . 'build';
+            foreach (['Uploads', 'build', 'images'] as $dupDir) {
+                $dupPath = base_path($dupDir);
+                if (File::isDirectory($dupPath) && realpath($dupPath) !== realpath($sourceBuild)) {
+                    try {
+                        File::deleteDirectory($dupPath);
+                        $this->line("🧹 Folder duplikat dihapus: {$dupPath}");
+                    } catch (\Throwable $e) {}
+                }
+            }
+            $buildDestinations = [$parentRoot . DIRECTORY_SEPARATOR . 'build'];
+        } else {
+            $buildDestinations = [base_path('build')];
         }
 
         foreach ($buildDestinations as $dest) {
@@ -99,16 +104,9 @@ class SyncBuildCommand extends Command
         // 4. Salin seluruh folder IMAGES (logo kampus & foto kegiatan) tepat di samping index.php
         $sourceImages = base_path('public' . DIRECTORY_SEPARATOR . 'images');
         if (File::isDirectory($sourceImages)) {
-            $imgDestinations = [
-                base_path('images'),
-            ];
-
-            if (File::isDirectory(base_path('Uploads'))) {
-                $imgDestinations[] = base_path('Uploads' . DIRECTORY_SEPARATOR . 'images');
-            }
-            if ($hasParentWebRoot) {
-                $imgDestinations[] = $parentRoot . DIRECTORY_SEPARATOR . 'images';
-            }
+            $imgDestinations = $hasParentWebRoot
+                ? [$parentRoot . DIRECTORY_SEPARATOR . 'images']
+                : [base_path('images')];
 
             foreach ($imgDestinations as $imgDest) {
                 if (realpath($imgDest) === realpath($sourceImages)) {
@@ -130,16 +128,9 @@ class SyncBuildCommand extends Command
         // 5. Salin favicon.ico kampus tepat di samping index.php
         $sourceFavicon = base_path('public' . DIRECTORY_SEPARATOR . 'favicon.ico');
         if (File::exists($sourceFavicon)) {
-            $faviconDestinations = [
-                base_path('favicon.ico'),
-            ];
-
-            if (File::isDirectory(base_path('Uploads'))) {
-                $faviconDestinations[] = base_path('Uploads' . DIRECTORY_SEPARATOR . 'favicon.ico');
-            }
-            if ($hasParentWebRoot) {
-                $faviconDestinations[] = $parentRoot . DIRECTORY_SEPARATOR . 'favicon.ico';
-            }
+            $faviconDestinations = $hasParentWebRoot
+                ? [$parentRoot . DIRECTORY_SEPARATOR . 'favicon.ico']
+                : [base_path('favicon.ico')];
 
             foreach ($faviconDestinations as $favDest) {
                 if (realpath($favDest) === realpath($sourceFavicon)) {
@@ -158,16 +149,9 @@ class SyncBuildCommand extends Command
         // 6. Migrasi media lama dari storage/app/public ke /media/ agar bebas symlink di cPanel
         $storagePublic = storage_path('app' . DIRECTORY_SEPARATOR . 'public');
         if (File::isDirectory($storagePublic)) {
-            $mediaDestinations = [
-                public_path('media'),
-                base_path('media'),
-            ];
-            if (File::isDirectory(base_path('Uploads'))) {
-                $mediaDestinations[] = base_path('Uploads' . DIRECTORY_SEPARATOR . 'media');
-            }
-            if ($hasParentWebRoot) {
-                $mediaDestinations[] = $parentRoot . DIRECTORY_SEPARATOR . 'media';
-            }
+            $mediaDestinations = $hasParentWebRoot
+                ? [$parentRoot . DIRECTORY_SEPARATOR . 'media']
+                : [public_path('media'), base_path('media')];
 
             foreach ($mediaDestinations as $mediaDest) {
                 if (realpath($mediaDest) === realpath($storagePublic)) {
