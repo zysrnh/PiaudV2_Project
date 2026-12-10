@@ -13,6 +13,17 @@
         </a>
     </div>
 
+    @if($errors->any())
+        <div class="p-4 rounded-xl bg-red-50 border border-red-200 text-red-700 text-xs space-y-1">
+            <p class="font-bold"><i class="fa-solid fa-triangle-exclamation mr-1"></i> Gagal menyimpan artikel:</p>
+            <ul class="list-disc pl-5 space-y-0.5">
+                @foreach($errors->all() as $error)
+                    <li>{{ $error }}</li>
+                @endforeach
+            </ul>
+        </div>
+    @endif
+
     <form method="POST" 
           action="{{ $article->exists ? route('admin.articles.update', $article->id) : route('admin.articles.store') }}" 
           enctype="multipart/form-data" 
@@ -94,7 +105,7 @@
                             <span>Unggah Foto Sampul</span>
                             <input type="file" name="photo" id="cover-input" accept="image/*" class="hidden">
                         </label>
-                        <p class="text-[10px] text-[#5C6B73] mt-1.5">Rekomendasi rasio 16:9, format JPG/PNG/WebP, maks. 2MB.</p>
+                        <p class="text-[10px] text-[#5C6B73] mt-1.5">Rekomendasi rasio 16:9, format JPG/PNG/WebP, maks. 5MB.</p>
                     </div>
                 </div>
             </div>

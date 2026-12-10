@@ -35,8 +35,15 @@ class ArticleController extends Controller
             'content' => 'required|string',
             'read_time' => 'nullable|string|max:50',
             'is_featured' => 'nullable|boolean',
-            'photo' => 'nullable|image|max:2048',
+            'photo' => 'nullable|file|max:5120',
         ]);
+
+        if ($request->hasFile('photo')) {
+            $ext = strtolower($request->file('photo')->getClientOriginalExtension());
+            if (!in_array($ext, ['jpg', 'jpeg', 'png', 'webp', 'gif'], true)) {
+                return back()->withInput()->withErrors(['photo' => 'Format foto sampul harus JPG, PNG, WebP, atau GIF.']);
+            }
+        }
 
         $validated['slug'] = Str::slug($validated['title']) . '-' . Str::random(5);
         $validated['is_featured'] = $request->has('is_featured');
@@ -67,8 +74,15 @@ class ArticleController extends Controller
             'content' => 'required|string',
             'read_time' => 'nullable|string|max:50',
             'is_featured' => 'nullable|boolean',
-            'photo' => 'nullable|image|max:2048',
+            'photo' => 'nullable|file|max:5120',
         ]);
+
+        if ($request->hasFile('photo')) {
+            $ext = strtolower($request->file('photo')->getClientOriginalExtension());
+            if (!in_array($ext, ['jpg', 'jpeg', 'png', 'webp', 'gif'], true)) {
+                return back()->withInput()->withErrors(['photo' => 'Format foto sampul harus JPG, PNG, WebP, atau GIF.']);
+            }
+        }
 
         $validated['is_featured'] = $request->has('is_featured');
 
